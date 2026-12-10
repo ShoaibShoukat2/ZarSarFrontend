@@ -448,29 +448,41 @@ a.dark-btn, a.setting-row { text-decoration: none; }
   margin: -6px 0 12px;
 }
 
-.dash-grid { display: grid; gap: 12px; }
+.dash-grid {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dash-grid > * { min-width: 0; max-width: 100%; }
 .dash-row {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   text-align: left;
   text-decoration: none;
   color: inherit;
   display: block;
-  background: rgba(255, 252, 247, .78);
+  background: #fffdf8;
   border: 1px solid rgba(176, 137, 72, .45);
   border-radius: 18px;
-  padding: 12px;
+  padding: 14px;
   box-shadow: 0 10px 24px rgba(80, 60, 20, .05);
+  box-sizing: border-box;
 }
-.dash-main { display: flex; gap: 12px; align-items: center; }
+.dash-main { display: flex; gap: 12px; align-items: center; min-width: 0; }
 .dash-copy { flex: 1; min-width: 0; }
 .dash-copy h2, .dash-row > h2 {
   font-family: "Cormorant Garamond", serif;
-  font-size: 28px;
+  font-size: clamp(24px, 6.4vw, 32px);
+  line-height: 1.12;
   font-weight: 600;
   color: #5c4630;
   margin: 0 0 8px;
+  overflow-wrap: anywhere;
 }
-.dash-copy p { margin: 0; color: #8a7352; font-size: 14px; }
+.dash-copy p { margin: 0; color: #8a7352; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .frame-icon {
   width: 54px;
   height: 54px;
@@ -486,13 +498,17 @@ a.dark-btn, a.setting-row { text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid rgba(176, 137, 72, .45);
   border-radius: 12px;
   padding: 8px 8px 8px 12px;
   background: #fffdf8;
+  box-sizing: border-box;
 }
 .url-box code {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -979,7 +995,7 @@ a.dark-btn, a.setting-row { text-decoration: none; }
     min-height: calc(100vh - 220px);
   }
   .atelier-aside { display: flex; flex-direction: column; }
-  .dash-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .dash-span { grid-column: 1 / -1; }
   .leaf { width: 240px; }
 }
@@ -1554,7 +1570,16 @@ a.dark-btn, a.setting-row { text-decoration: none; }
   .actions { flex-wrap: wrap; }
   .certificate-sheet { padding: 24px 16px; }
   .certificate-sheet h2 { font-size: 32px; }
-  .dash-copy h2, .dash-row > h2 { font-size: 26px; }
+  .dash-copy h2, .dash-row > h2 { font-size: clamp(24px, 6.4vw, 28px); }
+  .url-box { flex-direction: column; align-items: stretch; padding: 10px; }
+  .url-box code {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  .copy-btn { justify-content: center; }
   .tier-name h2 { font-size: clamp(20px, 6vw, 28px); letter-spacing: .12em; }
   .logo > span:last-child { min-width: 0; }
   .logo-word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 42vw; }
