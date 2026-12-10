@@ -50,12 +50,6 @@ export function AuthProvider({ children }) {
       setUser(data.user)
       return data.user
     },
-    async demoLogin(role) {
-      const { data } = await api.post('/auth/demo/', { role })
-      localStorage.setItem('zarsar_token', data.access)
-      setUser(data.user)
-      return data.user
-    },
     async register(payload) {
       const { data } = await api.post('/auth/register/', payload)
       localStorage.setItem('zarsar_token', data.access)

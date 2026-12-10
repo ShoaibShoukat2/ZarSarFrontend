@@ -106,17 +106,6 @@ export default function House() {
               ))}
             </div>
           ))}
-          <label className="setting-row">
-            <span>Preview login buttons</span>
-            <button
-              type="button"
-              className={form.demo_login ? 'toggle on' : 'toggle'}
-              aria-pressed={Boolean(form.demo_login)}
-              onClick={() => setForm((current) => ({ ...current, demo_login: !current.demo_login }))}
-            >
-              <i />
-            </button>
-          </label>
           <DarkButton type="submit" loading={busy}>Save house settings</DarkButton>
         </form>
       )}
