@@ -1302,6 +1302,7 @@ a.dark-btn, a.setting-row { text-decoration: none; }
 }
 .house-dock a, .house-dock button {
   position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1431,14 +1432,16 @@ a.dark-btn, a.setting-row { text-decoration: none; }
 }
 
 @media (max-width: 1023px) {
+  .house-shell, .house-main, .house-scroll { min-width: 0; max-width: 100%; }
   .house-scroll { overflow: visible; }
   .house-table {
+    position: relative;
     min-width: 0;
+    max-width: 100%;
     display: block;
     background: transparent;
     border: 0;
   }
-  .house-table { position: relative; }
   .house-table thead {
     position: absolute;
     width: 1px;
@@ -1450,9 +1453,11 @@ a.dark-btn, a.setting-row { text-decoration: none; }
     white-space: nowrap;
     border: 0;
   }
-  .house-table tbody { display: grid; gap: 12px; }
+  .house-table tbody { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .house-table tr {
     display: block;
+    width: 100%;
+    max-width: 100%;
     background: rgba(255, 252, 247, .94);
     border: 1px solid rgba(176, 137, 72, .4);
     border-radius: 18px;
@@ -1462,18 +1467,20 @@ a.dark-btn, a.setting-row { text-decoration: none; }
   .house-table tr:hover td { background: transparent; }
   .house-table td {
     display: flex;
+    width: 100%;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
+    min-width: 0;
     border: 0;
     padding: 8px 14px;
     text-align: right;
     overflow-wrap: anywhere;
+    box-sizing: border-box;
   }
   .house-table td::before {
     content: attr(data-label);
     flex: none;
-    max-width: 42%;
     text-align: left;
     font-size: 11px;
     letter-spacing: .08em;
@@ -1481,12 +1488,15 @@ a.dark-btn, a.setting-row { text-decoration: none; }
     color: #8d7344;
     font-weight: 600;
   }
-  .house-table td:not([data-label=""]) > * { max-width: 58%; }
+  .house-table td > * { min-width: 0; overflow-wrap: anywhere; }
+  .house-table td:first-child { display: block; text-align: left; }
+  .house-table td:first-child::before { content: none; }
   .house-table td[data-label=""] {
+    display: block;
     margin-top: 4px;
     padding-top: 10px;
     border-top: 1px solid rgba(176, 137, 72, .2);
-    justify-content: flex-end;
+    text-align: left;
   }
   .house-table td[data-label=""]::before { content: none; }
   .house-table td.narrow { white-space: normal; }
