@@ -1,6 +1,17 @@
 import axios from 'axios'
 
-const apiBase = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
+export const LIVE_API = 'https://zarsar.pythonanywhere.com/api'
+
+const fromEnv = (import.meta.env.VITE_API_URL || '').trim()
+const apiBase = (fromEnv || LIVE_API).replace(/\/$/, '')
+
+export const API_ORIGIN = apiBase.replace(/\/api\/?$/, '')
+
+export function mediaUrl(url) {
+  if (!url) return ''
+  if (/^https?:\/\//i.test(url)) return url
+  return `${API_ORIGIN}${url.startsWith('/') ? url : `/${url}`}`
+}
 
 const api = axios.create({ baseURL: apiBase, timeout: 25000 })
 

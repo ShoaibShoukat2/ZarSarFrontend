@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import api from '../../api'
+import api, { mediaUrl } from '../../api'
 import { DarkButton, Modal } from '../../components/ui'
 import { errorText, formatDate, pkr } from '../../utils'
 import { ConfirmModal, HouseTable, RowActions, StatusPill, Toolbar, useList } from './shared'
@@ -89,7 +89,7 @@ export default function Payments() {
       {shot && (
         <Modal wide onClose={() => setShot(null)}>
           <h2 className="page-title" style={{ fontSize: 28 }}>Receipt {shot.transaction_id}</h2>
-          <img className="house-receipt" src={shot.screenshot_url} alt="Payment screenshot" />
+          <img className="house-receipt" src={mediaUrl(shot.screenshot_url)} alt="Payment screenshot" />
           <p className="center">{shot.sender_name} · {shot.sender_number} · {pkr(shot.amount, 0)}</p>
           <div className="house-form-actions">
             <button type="button" className="ghost" onClick={() => setShot(null)}>Close</button>
