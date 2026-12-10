@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Settings, Truck, UserRound } from 'lucide-react'
+import { LayoutDashboard, Settings, ShoppingBag, Truck, UserRound, Wallet } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { waLink } from '../utils'
 import { Botanicals, Logo, WhatsAppGlyph } from './visuals'
@@ -15,33 +15,45 @@ export function Header() {
       <Link to={home} aria-label={company?.house_name || 'Home'}>
         <Logo />
       </Link>
-      {chat && (
-        <a className="wa" href={chat} target="_blank" rel="noreferrer" aria-label="WhatsApp the house">
-          <WhatsAppGlyph />
-        </a>
-      )}
+      <div className="header-actions">
+        {user && (
+          <Link to="/settings" className="header-gear" aria-label="Settings">
+            <Settings size={20} strokeWidth={1.7} />
+          </Link>
+        )}
+        {chat && (
+          <a className="wa" href={chat} target="_blank" rel="noreferrer" aria-label="WhatsApp the house">
+            <WhatsAppGlyph />
+          </a>
+        )}
+      </div>
     </header>
   )
 }
 
+const DOCK = [
+  { to: '/dashboard', label: 'Desk', icon: LayoutDashboard, match: ['/dashboard', '/sales', '/tasks', '/certificates', '/reorder', '/about'] },
+  { to: '/wallet', label: 'Wallet', icon: Wallet, match: ['/wallet'] },
+  { to: '/trace', label: 'Trace', icon: Truck, feature: true, match: ['/trace'] },
+  { to: '/shop', label: 'Shop', icon: ShoppingBag, match: ['/shop', '/payment'] },
+  { to: '/profile', label: 'Profile', icon: UserRound, match: ['/profile', '/settings'] },
+]
+
 export function BottomNav() {
   const { pathname } = useLocation()
   const { user } = useAuth()
-  const items = [
-    { to: '/settings', label: 'Settings', icon: Settings },
-    { to: '/trace', label: 'Trace Order', icon: Truck },
-    { to: '/profile', label: 'Profile', icon: UserRound },
-  ]
   return (
     <nav className="nav-dock" aria-label="Member">
-      {items.map((item) => {
+      {DOCK.map((item) => {
         const Icon = item.icon
-        const active = pathname === item.to
+        const active = item.match.includes(pathname)
         return (
-          <Link key={item.to} to={item.to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>
-            <Icon size={item.to === '/trace' ? 26 : 22} strokeWidth={1.7} color={item.to === '/trace' ? '#1d6b45' : 'currentColor'} />
+          <Link key={item.to} to={item.to} className={[active ? 'active' : '', item.feature ? 'feature' : ''].filter(Boolean).join(' ') || undefined} aria-current={active ? 'page' : undefined}>
+            <span className={item.feature ? 'nav-orb' : 'nav-ico'}>
+              <Icon size={item.feature ? 22 : 21} strokeWidth={1.7} />
+              {item.to === '/profile' && user?.unread_count > 0 && <i className="dot" />}
+            </span>
             {item.label}
-            {item.to === '/profile' && user?.unread_count > 0 && <i className="dot" />}
           </Link>
         )
       })}
@@ -55,7 +67,7 @@ export function Shell({ title, nav = false, children }) {
     document.title = title ? `${title} · ZarSar` : 'ZarSar · Scent & Network'
   }, [title])
   return (
-    <div className="sheet-page">
+    <div className={nav ? 'sheet-page has-nav' : 'sheet-page'}>
       <Header />
       <div className="sheet">
         <Botanicals />

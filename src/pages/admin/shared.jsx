@@ -78,7 +78,7 @@ export function HouseTable({ columns, rows, empty = 'Nothing here yet.' }) {
           {rows.map((row) => (
             <tr key={row.id}>
               {columns.map((col) => (
-                <td key={col.key || col.label} className={col.narrow ? 'narrow' : undefined}>
+                <td key={col.key || col.label} data-label={col.label || ''} className={col.narrow ? 'narrow' : undefined}>
                   {col.render ? col.render(row) : row[col.key]}
                 </td>
               ))}

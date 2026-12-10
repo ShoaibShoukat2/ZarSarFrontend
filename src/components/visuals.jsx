@@ -38,7 +38,7 @@ export function Logo({ size = 'md' }) {
   const { company } = useAuth()
   return (
     <span className={size === 'lg' ? 'logo logo-lg' : 'logo'}>
-      <Mark className={size === 'lg' ? '' : undefined} />
+      <Mark className="" />
       <span>
         <span className="logo-word">{company?.house_name || 'ZarSar'}</span>
         <span className="logo-tag" style={{ display: 'block' }}>{company?.tagline || 'Scent & Network'}</span>

@@ -33,7 +33,7 @@ export default function Dashboard() {
 
   return (
     <Shell title="Desk" nav>
-      <p className="desk-only welcome">{greeting(user.full_name)}</p>
+      <p className="welcome">{greeting(user.full_name)}</p>
       <motion.div className="dash-grid" variants={stagger} initial="hidden" animate="show">
         {user.is_staff && (
           <motion.div variants={rise} className="dash-span">

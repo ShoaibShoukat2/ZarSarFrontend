@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import api from '../api'
 import { Shell } from '../components/Layout'
 import { DarkButton, Field } from '../components/ui'
@@ -59,6 +60,10 @@ export default function Profile() {
         <p className="center"><span className="pill">{user.account_status.replace('_', ' ')}</span></p>
         <p className="center" style={{ color: '#8d7344', marginTop: 8 }}>{user.email}</p>
         <p className="center" style={{ color: '#8d7344' }}>Code {user.referral_code}</p>
+        <Link className="setting-row" to="/settings" style={{ marginTop: 14 }}>
+          <span>Settings</span>
+          <span>Alerts & logout</span>
+        </Link>
         {error && <p className="form-error">{error}</p>}
         {saved && <p className="form-ok">Profile saved.</p>}
         <form onSubmit={save} style={{ marginTop: 16 }}>
