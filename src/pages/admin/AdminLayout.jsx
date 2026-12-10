@@ -1,0 +1,80 @@
+import { useCallback, useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import {
+  Award, Banknote, Bell, Boxes, ClipboardList, LayoutDashboard,
+  LogOut, Package, Settings2, Shield, Users, Wallet, Warehouse,
+} from 'lucide-react'
+import api from '../../api'
+import { Logo } from '../../components/visuals'
+import { useAuth } from '../../context/AuthContext'
+
+const NAV = [
+  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/admin/members', label: 'Members', icon: Users, key: 'pending_review' },
+  { to: '/admin/products', label: 'Products', icon: Boxes },
+  { to: '/admin/orders', label: 'Orders', icon: Package },
+  { to: '/admin/payments', label: 'Payments', icon: Banknote, key: 'pending_payments' },
+  { to: '/admin/withdrawals', label: 'Withdrawals', icon: Warehouse, key: 'pending_withdrawals' },
+  { to: '/admin/wallets', label: 'Wallets', icon: Wallet },
+  { to: '/admin/sales', label: 'Sales', icon: ClipboardList },
+  { to: '/admin/tasks', label: 'Tasks', icon: Shield },
+  { to: '/admin/certificates', label: 'Certificates', icon: Award },
+  { to: '/admin/notices', label: 'Notices', icon: Bell },
+  { to: '/admin/house', label: 'House', icon: Settings2 },
+]
+
+export default function AdminLayout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  const [stats, setStats] = useState(null)
+  const [lookups, setLookups] = useState({ members: [], products: [], tasks: [] })
+
+  const refresh = useCallback(async () => {
+    const [overview, lookup] = await Promise.all([
+      api.get('/admin/overview/'),
+      api.get('/admin/lookups/'),
+    ])
+    setStats(overview.data.stats)
+    setLookups(lookup.data)
+    return overview.data
+  }, [])
+
+  useEffect(() => {
+    document.title = 'House desk · ZarSar'
+    refresh().catch(() => {})
+  }, [refresh])
+
+  return (
+    <div className="house-shell">
+      <aside className="house-side">
+        <Link to="/admin" className="house-brand" aria-label="House desk">
+          <Logo />
+          <span>House desk</span>
+        </Link>
+        <nav>
+          {NAV.map((item) => {
+            const Icon = item.icon
+            const count = item.key ? stats?.[item.key] : 0
+            return (
+              <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => isActive ? 'on' : undefined}>
+                <Icon size={18} strokeWidth={1.7} />
+                <span>{item.label}</span>
+                {count > 0 && <b>{count}</b>}
+              </NavLink>
+            )
+          })}
+        </nav>
+        <div className="house-side-foot">
+          <p>{user.full_name || 'House admin'}</p>
+          <Link to="/dashboard">Member desk</Link>
+          <button type="button" onClick={() => { logout(); navigate('/login') }}>
+            <LogOut size={16} /> Leave
+          </button>
+        </div>
+      </aside>
+      <div className="house-main">
+        <Outlet context={{ stats, lookups, refresh }} />
+      </div>
+    </div>
+  )
+}
