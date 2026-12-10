@@ -10,6 +10,7 @@ import Login from './pages/Login'
 import Payment from './pages/Payment'
 import Review from './pages/Review'
 import Dashboard from './pages/Dashboard'
+import DeskPreview from './pages/DeskPreview'
 import WalletPage from './pages/Wallet'
 import Sales from './pages/Sales'
 import Reorder from './pages/Reorder'
@@ -51,6 +52,7 @@ export default function App() {
       <Route path="/payment" element={<Guard allow={['pending_payment', 'rejected', 'approved']}><Payment /></Guard>} />
       <Route path="/review" element={<Guard allow={['under_review', 'rejected']}><Review /></Guard>} />
       <Route path="/dashboard" element={<Guard allow={['approved']}><Dashboard /></Guard>} />
+      <Route path="/__desk" element={<DeskPreview />} />
       <Route path="/wallet" element={<Guard allow={['approved']}><WalletPage /></Guard>} />
       <Route path="/sales" element={<Guard allow={['approved']}><Sales /></Guard>} />
       <Route path="/reorder" element={<Guard allow={['approved']}><Reorder /></Guard>} />
