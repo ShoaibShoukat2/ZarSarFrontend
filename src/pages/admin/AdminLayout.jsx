@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Award, Banknote, Bell, Boxes, ClipboardList, LayoutDashboard,
-  LogOut, Menu, Package, Settings2, Shield, Users, Wallet, Warehouse,
+  LogOut, Menu, Package, Settings2, Shield, Truck, Users, Wallet, Warehouse,
 } from 'lucide-react'
 import api from '../../api'
 import { Logo } from '../../components/visuals'
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/admin/members', label: 'Members', icon: Users, key: 'pending_review' },
   { to: '/admin/products', label: 'Products', icon: Boxes },
+  { to: '/admin/dispatch', label: 'Dispatch', icon: Truck, key: 'approved_today' },
   { to: '/admin/orders', label: 'Orders', icon: Package },
   { to: '/admin/payments', label: 'Payments', icon: Banknote, key: 'pending_payments' },
   { to: '/admin/withdrawals', label: 'Withdrawals', icon: Warehouse, key: 'pending_withdrawals' },

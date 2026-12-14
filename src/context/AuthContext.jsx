@@ -7,6 +7,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [company, setCompany] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [pendingNotice, setPendingNotice] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -59,8 +60,17 @@ export function AuthProvider({ children }) {
     logout() {
       localStorage.removeItem('zarsar_token')
       setUser(null)
+      setPendingNotice(false)
     },
-  }), [user, company, loading])
+    pendingNotice,
+    setPendingNotice,
+    async refreshUser() {
+      const { data } = await api.get('/auth/me/')
+      setUser(data)
+      if (data.account_status === 'approved') setPendingNotice(false)
+      return data
+    },
+  }), [user, company, loading, pendingNotice])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

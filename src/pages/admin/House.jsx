@@ -42,7 +42,16 @@ const GROUPS = [
     ['commission_rate', 'Referral commission %', 'number'],
     ['min_withdraw', 'Minimum withdrawal', 'number'],
   ]],
+  ['Courier tracking', [
+    ['postex_token', 'PostEx token'],
+    ['tcs_token', 'TCS token'],
+    ['leopards_api_key', 'Leopards API key'],
+    ['leopards_api_password', 'Leopards API password'],
+    ['trax_api_key', 'Trax API key'],
+  ]],
 ]
+
+const SECRET_KEYS = ['postex_token', 'tcs_token', 'leopards_api_key', 'leopards_api_password', 'trax_api_key']
 
 export default function House() {
   const { setCompany } = useAuth()
@@ -69,7 +78,9 @@ export default function House() {
     try {
       const { data } = await api.patch('/admin/company/', form)
       setForm(data)
-      setCompany?.((current) => ({ ...current, ...data }))
+      const pub = { ...data }
+      SECRET_KEYS.forEach((key) => { delete pub[key] })
+      setCompany?.((current) => ({ ...current, ...pub }))
       setNote('House settings saved. Copy, bank details, and commission now apply site-wide.')
     } catch (err) {
       setError(errorText(err))
@@ -91,6 +102,9 @@ export default function House() {
           {GROUPS.map(([title, fields]) => (
             <div key={title} className="house-panel" style={{ marginBottom: 16 }}>
               <h2>{title}</h2>
+              {title === 'Courier tracking' && (
+                <p className="muted">Paste the token from the courier you ship with. After a tracking ID is saved, parcel status updates on its own.</p>
+              )}
               {fields.map(([key, label, kind]) => (
                 <div key={key}>
                   <span className="house-label">{label}</span>

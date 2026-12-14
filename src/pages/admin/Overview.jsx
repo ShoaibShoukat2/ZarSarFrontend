@@ -26,6 +26,7 @@ export default function Overview() {
     ['House revenue', stats.revenue, `/admin/orders`, 'Verified + packing'],
     ['Commissions', stats.commission_paid, `/admin/sales`, 'Paid to members'],
     ['Wallet float', stats.wallet_float, `/admin/wallets`, 'Current balances'],
+    ['Approved today', stats.approved_today, `/admin/dispatch`, 'Add tracking IDs'],
   ] : []
 
   return (
@@ -78,6 +79,19 @@ export default function Overview() {
               ))}
             </article>
           </div>
+          <article className="house-panel" style={{ marginBottom: 16 }}>
+            <h2>Today approved</h2>
+            {data.today_approved.length === 0 && <p className="house-empty">No accounts were approved today.</p>}
+            {data.today_approved.map((row) => (
+              <Link to="/admin/dispatch" className="house-line" key={row.id}>
+                <div>
+                  <strong>{row.full_name || row.email}</strong>
+                  <span>{row.city || '—'} · {row.parcel_tracking_id || 'Tracking ID not saved'}</span>
+                </div>
+                <StatusPill value={row.parcel_status || 'approved'} />
+              </Link>
+            ))}
+          </article>
           <div className="house-split">
             <article className="house-panel">
               <h2>Latest orders</h2>

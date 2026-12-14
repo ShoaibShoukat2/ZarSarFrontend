@@ -1,15 +1,38 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Shell } from '../components/Layout'
 import { Aside, ReviewMark } from '../components/visuals'
+import { DarkButton } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { waLink } from '../utils'
 
 export default function Review() {
-  const { user, company } = useAuth()
-  const [seen, setSeen] = useState(false)
+  const navigate = useNavigate()
+  const { user, company, refreshUser, pendingNotice, setPendingNotice } = useAuth()
+  const [busy, setBusy] = useState(false)
   const rejected = user?.account_status === 'rejected'
   const chat = waLink(company)
+
+  async function openDashboard() {
+    setBusy(true)
+    try {
+      const latest = await refreshUser()
+      if (latest.account_status === 'approved') {
+        setPendingNotice(false)
+        navigate('/dashboard')
+        return
+      }
+      if (latest.account_status === 'rejected') {
+        setPendingNotice(false)
+        return
+      }
+      setPendingNotice(true)
+    } catch {
+      setPendingNotice(true)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <Shell title={rejected ? 'Payment needs attention' : 'Under review'}>
@@ -36,15 +59,16 @@ export default function Review() {
               </>
             )}
           </div>
-          {rejected ? (
-            <div className="stack-gap">
+          <DarkButton type="button" loading={busy} onClick={openDashboard}>Dashboard</DarkButton>
+          {pendingNotice && !rejected && (
+            <p className="form-ok" role="status">We will message you on WhatsApp when the account is approved.</p>
+          )}
+          {rejected && (
+            <div className="stack-gap" style={{ marginTop: 12 }}>
               <Link className="dark-btn" to="/payment">Submit again</Link>
               {chat && <a className="dark-btn" href={chat} target="_blank" rel="noreferrer">WhatsApp the house</a>}
             </div>
-          ) : (
-            <button className="dark-btn" type="button" onClick={() => setSeen(true)}>Okay, I understand</button>
           )}
-          {seen && <p className="form-ok" role="status">We will message you on WhatsApp when the account is approved.</p>}
           <p className="foot-links">
             <Link to="/profile">Edit details</Link>
             <span aria-hidden="true">·</span>

@@ -107,10 +107,25 @@ export default function Payment() {
                 <span>{tier.name} · {tier.volume_ml}ML</span>
                 <strong>{pkr(tier.price, 0)}</strong>
               </div>
-              <div className="bank-block">
-                {company?.bank_name && <div>Bank Name: {company.bank_name}</div>}
-                {company?.account_number && <div>Account Number: {company.account_number}</div>}
-                {company?.account_holder && <div>Account Holder Name: {company.account_holder}</div>}
+              <div className="bank-details">
+                {company?.bank_name && (
+                  <div className="summary-chip">
+                    <span>Bank Name</span>
+                    <strong>{company.bank_name}</strong>
+                  </div>
+                )}
+                {company?.account_number && (
+                  <div className="account-number">
+                    <span>Account Number</span>
+                    <strong>{company.account_number}</strong>
+                  </div>
+                )}
+                {company?.account_holder && (
+                  <div className="summary-chip">
+                    <span>Account Holder</span>
+                    <strong>{company.account_holder}</strong>
+                  </div>
+                )}
               </div>
               {error && <p className="form-error" role="alert">{error}</p>}
               <Field icon={Hash} placeholder="Transaction ID" aria-label="Transaction ID" value={form.transaction_id} onChange={set('transaction_id')} required />

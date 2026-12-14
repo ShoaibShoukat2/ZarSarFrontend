@@ -1,30 +1,73 @@
-import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { LayoutDashboard, Settings, ShoppingBag, Truck, UserRound, Wallet } from 'lucide-react'
+import { Home, Package, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { waLink } from '../utils'
 import { Botanicals, Logo, WhatsAppGlyph } from './visuals'
 
-export function Header() {
-  const { user, company } = useAuth()
+export function Header({ home: homeScreen = false }) {
+  const { user, company, refreshUser, setPendingNotice } = useAuth()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [busy, setBusy] = useState(false)
   const chat = waLink(company)
   const home = user?.account_status === 'approved' ? '/dashboard' : '/shop'
+
+  async function openDashboard() {
+    if (busy) return
+    setBusy(true)
+    let latest = user
+    try {
+      latest = await refreshUser()
+    } catch {
+      /* use the account already on screen */
+    } finally {
+      setBusy(false)
+    }
+    if (latest?.account_status === 'approved') {
+      setPendingNotice(false)
+      navigate('/dashboard')
+      return
+    }
+    if (latest?.account_status === 'rejected') {
+      setPendingNotice(false)
+      if (pathname !== '/review') navigate('/review')
+      return
+    }
+    setPendingNotice(true)
+    if (latest?.account_status === 'under_review' && pathname !== '/review') navigate('/review')
+  }
+
   return (
     <header className="site-header">
       <Link to={home} aria-label={company?.house_name || 'Home'}>
         <Logo />
       </Link>
       <div className="header-actions">
-        {user && (
-          <Link to="/settings" className="header-gear" aria-label="Settings">
-            <Settings size={20} strokeWidth={1.7} />
+        {homeScreen && user ? (
+          <Link to="/profile" className="home-avatar" aria-label="Profile">
+            <UserRound size={20} strokeWidth={1.8} />
+            {user.unread_count > 0 && <i className="dot" />}
           </Link>
-        )}
-        {chat && (
-          <a className="wa" href={chat} target="_blank" rel="noreferrer" aria-label="WhatsApp the house">
-            <WhatsAppGlyph />
-          </a>
+        ) : (
+          <>
+            {user && (
+              <button type="button" className="header-dash" onClick={openDashboard} disabled={busy}>
+                Dashboard
+              </button>
+            )}
+            {user && (
+              <Link to="/settings" className="header-gear" aria-label="Settings">
+                <Settings size={20} strokeWidth={1.7} />
+              </Link>
+            )}
+            {chat && (
+              <a className="wa" href={chat} target="_blank" rel="noreferrer" aria-label="WhatsApp the house">
+                <WhatsAppGlyph />
+              </a>
+            )}
+          </>
         )}
       </div>
     </header>
@@ -32,11 +75,9 @@ export function Header() {
 }
 
 const DOCK = [
-  { to: '/dashboard', label: 'Desk', icon: LayoutDashboard, match: ['/dashboard', '/sales', '/tasks', '/certificates', '/reorder', '/about'] },
-  { to: '/wallet', label: 'Wallet', icon: Wallet, match: ['/wallet'] },
-  { to: '/trace', label: 'Trace', icon: Truck, feature: true, match: ['/trace'] },
-  { to: '/shop', label: 'Shop', icon: ShoppingBag, match: ['/shop', '/payment'] },
-  { to: '/profile', label: 'Profile', icon: UserRound, match: ['/profile', '/settings'] },
+  { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
+  { to: '/trace', label: 'Track Parcel', icon: Package, feature: true, match: ['/trace'] },
+  { to: '/settings', label: 'Setting', icon: Settings, match: ['/settings', '/profile'] },
 ]
 
 export function BottomNav() {
@@ -51,7 +92,7 @@ export function BottomNav() {
           <Link key={item.to} to={item.to} className={[active ? 'active' : '', item.feature ? 'feature' : ''].filter(Boolean).join(' ') || undefined} aria-current={active ? 'page' : undefined}>
             <span className={item.feature ? 'nav-orb' : 'nav-ico'}>
               <Icon size={item.feature ? 22 : 21} strokeWidth={1.7} />
-              {item.to === '/profile' && user?.unread_count > 0 && <i className="dot" />}
+              {item.to === '/settings' && user?.unread_count > 0 && <i className="dot" />}
             </span>
             {item.label}
           </Link>
@@ -61,22 +102,28 @@ export function BottomNav() {
   )
 }
 
-export function Shell({ title, nav = false, children }) {
+export function Shell({ title, nav = false, home = false, children }) {
   const reduce = useReducedMotion()
+  const { pathname } = useLocation()
+  const { user, pendingNotice } = useAuth()
+  const showNotice = pendingNotice && user && user.account_status !== 'approved' && pathname !== '/review'
   useEffect(() => {
     document.title = title ? `${title} · ZarSar` : 'ZarSar · Scent & Network'
   }, [title])
   return (
-    <div className={nav ? 'sheet-page has-nav' : 'sheet-page'}>
-      <Header />
-      <div className="sheet">
-        <Botanicals />
+    <div className={[nav ? 'sheet-page has-nav' : 'sheet-page', home ? 'home-page' : ''].filter(Boolean).join(' ')}>
+      <Header home={home} />
+      <div className={home ? 'sheet sheet-night' : 'sheet'}>
+        {!home && <Botanicals />}
         <motion.main
           className="sheet-main"
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
+          {showNotice && (
+            <p className="form-ok pending-banner" role="status">We will message you on WhatsApp when the account is approved.</p>
+          )}
           {children}
         </motion.main>
       </div>

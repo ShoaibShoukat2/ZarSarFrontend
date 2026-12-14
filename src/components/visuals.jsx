@@ -70,8 +70,34 @@ export function Botanicals() {
   )
 }
 
-export function Bottle() {
+export function Bottle({ square = false }) {
   const raw = useId().replace(/:/g, '')
+  if (square) {
+    return (
+      <svg className="bottle" viewBox="0 0 160 230" aria-hidden="true">
+        <defs>
+          <linearGradient id={`${raw}-cap`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff4d4" />
+            <stop offset="1" stopColor="#8a642c" />
+          </linearGradient>
+          <linearGradient id={`${raw}-glass`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#3a342c" />
+            <stop offset=".45" stopColor="#120f0c" />
+            <stop offset="1" stopColor="#2a241c" />
+          </linearGradient>
+          <linearGradient id={`${raw}-mark`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff6df" />
+            <stop offset="1" stopColor="#c4923f" />
+          </linearGradient>
+        </defs>
+        <rect x="58" y="8" width="44" height="22" rx="4" fill={`url(#${raw}-cap)`} />
+        <rect x="70" y="28" width="20" height="16" fill={`url(#${raw}-cap)`} />
+        <rect x="28" y="46" width="104" height="168" rx="10" fill={`url(#${raw}-glass)`} stroke="#d4b06a" strokeWidth="2" />
+        <path d="M46 70 h10" stroke="#fff6df" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" />
+        <text x="80" y="148" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="42" fill={`url(#${raw}-mark)`}>Z</text>
+      </svg>
+    )
+  }
   return (
     <svg className="bottle" viewBox="0 0 200 320" aria-hidden="true">
       <defs>

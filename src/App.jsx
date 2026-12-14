@@ -25,6 +25,7 @@ import Overview from './pages/admin/Overview'
 import Members from './pages/admin/Members'
 import Products from './pages/admin/Products'
 import Orders from './pages/admin/Orders'
+import Dispatch from './pages/admin/Dispatch'
 import Payments from './pages/admin/Payments'
 import Withdrawals from './pages/admin/Withdrawals'
 import Wallets from './pages/admin/Wallets'
@@ -63,6 +64,7 @@ export default function App() {
         <Route index element={<Overview />} />
         <Route path="members" element={<Members />} />
         <Route path="products" element={<Products />} />
+        <Route path="dispatch" element={<Dispatch />} />
         <Route path="orders" element={<Orders />} />
         <Route path="payments" element={<Payments />} />
         <Route path="withdrawals" element={<Withdrawals />} />

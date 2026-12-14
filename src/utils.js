@@ -77,6 +77,14 @@ export function waLink(company) {
   return `https://wa.me/${number}`
 }
 
+export function parcelNote(note) {
+  if (!note) return ''
+  if (/house settings|no open tracking api/i.test(note)) {
+    return 'Your tracking ID is saved. Status updates appear here when the courier posts them.'
+  }
+  return note
+}
+
 export function greeting(name) {
   const hour = new Date().getHours()
   const part = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
