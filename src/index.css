@@ -100,6 +100,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; min-width: 0; }
 .logo svg { height: 40px; width: auto; display: block; flex: none; }
+.logo img { height: 56px; width: auto; display: block; flex: none; }
 .logo-word {
   font-family: Cinzel, serif;
   font-weight: 600;
@@ -119,6 +120,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 }
 .logo-lg { flex-direction: column; gap: 14px; }
 .logo-lg svg { height: 96px; }
+.logo-lg img { height: min(280px, 70vw); }
 .logo-lg .logo-word { font-size: 58px; letter-spacing: .04em; }
 .logo-lg .logo-tag { font-size: 12px; letter-spacing: .42em; }
 
@@ -843,6 +845,8 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
   border: 1px solid #c6a15a;
   box-shadow: inset 0 0 0 7px #fbf7ef, inset 0 0 0 8px rgba(198, 165, 106, .75), 0 30px 80px rgba(0,0,0,.35);
 }
+.certificate-sheet .logo { justify-content: center; }
+.certificate-sheet .logo img { height: 96px; }
 .certificate-sheet h3 { font-family: Cinzel, serif; letter-spacing: .14em; font-size: 14px; margin: 12px 0; }
 .certificate-sheet h2 { font-family: "Cormorant Garamond", serif; font-size: 42px; font-weight: 500; margin: 8px 0; }
 .actions { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
@@ -1161,6 +1165,7 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
   .sheet-main { padding: 28px 32px 48px; }
   .has-nav .sheet-main { padding-bottom: 128px; }
   .logo svg { height: 46px; }
+  .logo img { height: 68px; }
   .header-gear, .wa { width: 46px; height: 46px; }
   .header-dash { height: 46px; padding: 0 16px; font-size: 12px; }
   .split {
@@ -1217,6 +1222,7 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
   padding: 4px 8px 10px;
 }
 .house-brand .logo svg { height: 34px; }
+.house-brand .logo img { height: 46px; }
 .house-brand .logo-word { font-size: 20px; }
 .house-brand > span {
   font-family: Cinzel, serif;
@@ -1472,6 +1478,7 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
   color: #e6d2a4;
 }
 .house-mobile-bar .logo svg { height: 32px; }
+.house-mobile-bar .logo img { height: 42px; }
 .house-mobile-bar .logo-word { font-size: 18px; }
 .house-now {
   font-family: Cinzel, serif;

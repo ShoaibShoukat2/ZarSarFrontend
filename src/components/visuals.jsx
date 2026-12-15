@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { useAuth } from '../context/AuthContext'
+import logoUrl from '../assets/logo.png'
 
 function goldGradient(id) {
   return (
@@ -35,14 +35,9 @@ export function Mark({ className = 'tier-mark' }) {
 }
 
 export function Logo({ size = 'md' }) {
-  const { company } = useAuth()
   return (
     <span className={size === 'lg' ? 'logo logo-lg' : 'logo'}>
-      <Mark className="" />
-      <span>
-        <span className="logo-word">{company?.house_name || 'ZarSar'}</span>
-        <span className="logo-tag" style={{ display: 'block' }}>{company?.tagline || 'Scent & Network'}</span>
-      </span>
+      <img src={logoUrl} alt="ZarSar Scent & Network" />
     </span>
   )
 }
