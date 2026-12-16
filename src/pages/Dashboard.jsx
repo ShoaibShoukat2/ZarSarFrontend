@@ -1,16 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ArrowRight, CalendarCheck, Crown, Info, MessageSquare, Package, Shield,
+  ArrowRight, CalendarCheck, Crown, Info, MessageSquare, Shield,
   ShoppingBag, ShoppingCart, TrendingUp, Users, Wallet,
 } from 'lucide-react'
-import api from '../api'
 import { Shell } from '../components/Layout'
 import { Bottle } from '../components/visuals'
 import { useAuth } from '../context/AuthContext'
 import { rise, stagger } from '../motion'
-import { errorText, parcelNote, referralLink } from '../utils'
+import { referralLink } from '../utils'
 
 function helloNow() {
   const hour = new Date().getHours()
@@ -54,38 +53,6 @@ export default function Dashboard() {
   const link = referralLink(user.referral_code)
   const firstName = (user.full_name || '').trim().split(/\s+/)[0] || 'Member'
   const [copied, setCopied] = useState(false)
-  const [parcel, setParcel] = useState(null)
-  const [confirming, setConfirming] = useState(false)
-  const [parcelError, setParcelError] = useState('')
-
-  function loadParcel(refresh = false) {
-    return api.get('/parcel/', { params: refresh ? { refresh: 1 } : {} }).then((response) => setParcel(response.data))
-  }
-
-  useEffect(() => {
-    loadParcel(true).catch(() => {})
-  }, [])
-
-  useEffect(() => {
-    if (!parcel?.tracking_open || !parcel.tracking_id || parcel.delivered) return undefined
-    const timer = window.setInterval(() => {
-      loadParcel(true).catch(() => {})
-    }, 90000)
-    return () => window.clearInterval(timer)
-  }, [parcel?.tracking_open, parcel?.tracking_id, parcel?.delivered])
-
-  async function confirmReceipt() {
-    setConfirming(true)
-    setParcelError('')
-    try {
-      const { data } = await api.post('/parcel/')
-      setParcel(data)
-    } catch (err) {
-      setParcelError(errorText(err))
-    } finally {
-      setConfirming(false)
-    }
-  }
 
   async function copy() {
     setCopied(true)
@@ -109,13 +76,6 @@ export default function Dashboard() {
     document.execCommand('copy')
     field.remove()
   }
-
-  const tracking = parcel?.tracking_open
-  const delivered = Boolean(tracking && parcel.delivered)
-  const trackNote = tracking && parcel.tracking_id
-    ? [parcel.status, parcel.location].filter(Boolean).join(' · ')
-    : ''
-  const trackDetail = [trackNote, parcelNote(parcel?.note), parcelError].filter(Boolean).join(' · ')
 
   return (
     <Shell title="Desk" nav home>
@@ -144,21 +104,6 @@ export default function Dashboard() {
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={ShoppingCart} title="Re-Order" action="Order" to="/reorder" />
-          </motion.div>
-          <motion.div variants={rise} className={delivered ? 'menu-span' : undefined}>
-            {delivered ? (
-              <Tile
-                icon={Package}
-                title="Track Parcel"
-                action="Parcel Delivered – Confirm Receipt"
-                note={trackDetail}
-                onClick={confirmReceipt}
-                busy={confirming}
-                span
-              />
-            ) : (
-              <Tile icon={Package} title="Track Parcel" action="Track" to="/trace" note={trackDetail} />
-            )}
           </motion.div>
           <motion.div variants={rise}>
             <Tile

@@ -101,7 +101,7 @@ export default function Trace() {
                 )}
               </>
             ) : (
-              <em>Your tracking ID will appear here once the house books the parcel.</em>
+              <strong>Waiting</strong>
             )}
           </article>
         )}
