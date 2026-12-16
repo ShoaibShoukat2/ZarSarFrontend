@@ -104,7 +104,7 @@ export function BottomNav() {
   )
 }
 
-export function Shell({ title, nav = false, home = false, children }) {
+export function Shell({ title, nav = false, home = false, stage = false, children }) {
   const reduce = useReducedMotion()
   const navigate = useNavigate()
   const { user, impersonating, leaveMemberDesk } = useAuth()
@@ -125,10 +125,10 @@ export function Shell({ title, nav = false, home = false, children }) {
     document.title = title ? `${title} · ZarSar` : 'ZarSar · Scent & Network'
   }, [title])
   return (
-    <div className={[nav ? 'sheet-page has-nav' : 'sheet-page', home ? 'home-page' : ''].filter(Boolean).join(' ')}>
+    <div className={[nav ? 'sheet-page has-nav' : 'sheet-page', home ? 'home-page' : '', stage ? 'stage-page' : ''].filter(Boolean).join(' ')}>
       <Header home={home} />
-      <div className={home ? 'sheet sheet-night' : 'sheet'}>
-        {!home && <Botanicals />}
+      <div className={home || stage ? 'sheet sheet-night' : 'sheet'}>
+        {!home && !stage && <Botanicals />}
         <motion.main
           className="sheet-main"
           initial={reduce ? false : { opacity: 0, y: 12 }}
