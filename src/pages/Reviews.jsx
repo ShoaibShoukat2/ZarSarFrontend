@@ -37,7 +37,7 @@ export default function Reviews() {
     api.get('/reviews/mine/').then((response) => setMine(response.data.review || null)).catch(() => {})
   }, [])
 
-  const canWrite = !mine || mine.status === 'rejected'
+  const canWrite = !mine || mine.status !== 'pending'
 
   async function submit(event) {
     event.preventDefault()
@@ -67,7 +67,7 @@ export default function Reviews() {
         <p className="form-ok">Your review is waiting for house approval.</p>
       )}
       {mine?.status === 'approved' && (
-        <p className="form-ok">Your review is live for other members.</p>
+        <p className="form-ok">Your review is live. A new one replaces it after the house approves it.</p>
       )}
       {mine?.status === 'rejected' && (
         <p className="form-error">{mine.status_note || 'Please rewrite your review and send it again.'}</p>

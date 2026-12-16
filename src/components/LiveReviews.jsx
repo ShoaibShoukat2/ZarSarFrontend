@@ -3,20 +3,6 @@ import { BadgeCheck, Crown, Star } from 'lucide-react'
 import api from '../api'
 import { Bottle } from './visuals'
 
-function ago(iso) {
-  if (!iso) return ''
-  const then = new Date(iso).getTime()
-  if (Number.isNaN(then)) return ''
-  const mins = Math.max(0, Math.round((Date.now() - then) / 60000))
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins}m ago`
-  const hours = Math.round(mins / 60)
-  if (hours < 24) return `${hours}h ago`
-  const days = Math.round(hours / 24)
-  if (days < 30) return `${days}d ago`
-  return `${Math.round(days / 30)}mo ago`
-}
-
 function initials(name) {
   const parts = String(name || 'M').trim().split(/\s+/).slice(0, 2)
   return parts.map((part) => part[0] || '').join('').toUpperCase()
@@ -58,7 +44,6 @@ export default function LiveReviews() {
                   {row.member_name}
                   <BadgeCheck size={15} aria-label="Approved" />
                 </strong>
-                <time dateTime={row.created_at}>{ago(row.created_at)}</time>
               </div>
               <p>{row.body}</p>
             </div>
