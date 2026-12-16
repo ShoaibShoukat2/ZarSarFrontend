@@ -122,12 +122,9 @@ export default function Trace() {
         )}
         {current && (
           <>
-            <article className="stat-card">
-              <span>Tracking</span>
-              <strong>{current.tracking_code}</strong>
-              <em>{current.product_name} · {current.volume_ml}ML · {pkr(current.amount, 0)}</em>
-            </article>
             <p className="lede" style={{ maxWidth: 420 }}>
+              {current.product_name} · {current.volume_ml}ML · {pkr(current.amount, 0)}
+              <br />
               {current.status_label} · placed {formatDate(current.created_at)}
               <br />
               {current.shipping_name}, {current.shipping_address}
