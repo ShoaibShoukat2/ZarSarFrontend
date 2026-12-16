@@ -31,8 +31,8 @@ export default function Tasks() {
   const total = tasks?.length || 0
 
   return (
-    <Shell title="Task Room" nav>
-      <h1 className="page-title">Task Room</h1>
+    <Shell title="ZarSar Promotion" nav>
+      <h1 className="page-title">ZarSar Promotion</h1>
       {error && <p className="form-error">{error}</p>}
       {tasks && (
         <>

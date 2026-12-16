@@ -93,6 +93,13 @@ export default function WalletPage() {
               ))}
             </div>
           </section>
+          <div className="stack-gap" style={{ marginTop: 16 }}>
+            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
+            {nextAmount > 0 && <p className="center" style={{ color: '#8d7344' }}>Next withdrawal is exactly {pkr(nextAmount, 0)}.</p>}
+            <button className="dark-btn" type="button" disabled={busy || Number(wallet.reward) <= 0} onClick={transferReward}>
+              Move reward into balance
+            </button>
+          </div>
           <section className="history">
             <h2>Withdrawal History</h2>
             <div className="history-scroll">
@@ -106,13 +113,6 @@ export default function WalletPage() {
             </div>
             <div className="history-more" aria-hidden="true"><ChevronDown size={16} /></div>
           </section>
-          <div className="stack-gap" style={{ marginTop: 16 }}>
-            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
-            {nextAmount > 0 && <p className="center" style={{ color: '#8d7344' }}>Next withdrawal is exactly {pkr(nextAmount, 0)}.</p>}
-            <button className="dark-btn" type="button" disabled={busy || Number(wallet.reward) <= 0} onClick={transferReward}>
-              Move reward into balance
-            </button>
-          </div>
         </>
       )}
       {open && (

@@ -169,7 +169,7 @@ export default function Dashboard() {
             />
           </motion.div>
           <motion.div variants={rise}>
-            <Tile icon={CalendarCheck} title="Task Room" action="Open" to="/tasks" />
+            <Tile icon={CalendarCheck} title="ZarSar Promotion" action="Open" to="/tasks" />
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={MessageSquare} title="Reviews" action="View" to="/reviews" />
