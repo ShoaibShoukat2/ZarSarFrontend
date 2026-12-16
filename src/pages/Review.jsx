@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Shell } from '../components/Layout'
 import { Aside, ReviewMark } from '../components/visuals'
@@ -12,6 +12,11 @@ export default function Review() {
   const [busy, setBusy] = useState(false)
   const rejected = user?.account_status === 'rejected'
   const chat = waLink(company)
+
+  useEffect(() => {
+    if (!pendingNotice || rejected) return
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [pendingNotice, rejected])
 
   async function openDashboard() {
     setBusy(true)
@@ -36,6 +41,12 @@ export default function Review() {
 
   return (
     <Shell title={rejected ? 'Payment needs attention' : 'Under review'}>
+      {pendingNotice && !rejected && (
+        <div className="pending-alert" role="status">
+          <strong>Your account is still pending</strong>
+          <span>The dashboard opens once the house approves your payment.</span>
+        </div>
+      )}
       <div className="split">
         <Aside
           kicker={rejected ? 'Needs attention' : 'In review'}
@@ -60,20 +71,12 @@ export default function Review() {
             )}
           </div>
           <DarkButton type="button" loading={busy} onClick={openDashboard}>Dashboard</DarkButton>
-          {pendingNotice && !rejected && (
-            <p className="form-ok" role="status">We will message you on WhatsApp when the account is approved.</p>
-          )}
           {rejected && (
             <div className="stack-gap" style={{ marginTop: 12 }}>
               <Link className="dark-btn" to="/payment">Submit again</Link>
               {chat && <a className="dark-btn" href={chat} target="_blank" rel="noreferrer">WhatsApp the house</a>}
             </div>
           )}
-          <p className="foot-links">
-            <Link to="/profile">Edit details</Link>
-            <span aria-hidden="true">·</span>
-            <Link to="/trace">View submission</Link>
-          </p>
         </div>
       </div>
     </Shell>

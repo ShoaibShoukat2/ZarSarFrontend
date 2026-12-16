@@ -705,7 +705,34 @@ a.dark-btn, a.setting-row { text-decoration: none; }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
-.pending-banner { margin-bottom: 16px; }
+.pending-alert {
+  margin: 0 auto 18px;
+  max-width: 560px;
+  padding: 22px 20px 20px;
+  text-align: center;
+  border-radius: 18px;
+  background: #1a140c;
+  color: #f8ecc8;
+  border: 1px solid rgba(198, 165, 106, .65);
+  box-shadow: 0 16px 40px rgba(26, 20, 12, .18);
+}
+.pending-alert strong {
+  display: block;
+  font-family: Cinzel, serif;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pending-alert span {
+  display: block;
+  margin-top: 8px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #f3e6c8;
+}
 .desk-return {
   display: flex;
   align-items: center;

@@ -80,16 +80,12 @@ export function Bottle({ square = false }) {
             <stop offset=".45" stopColor="#120f0c" />
             <stop offset="1" stopColor="#2a241c" />
           </linearGradient>
-          <linearGradient id={`${raw}-mark`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fff6df" />
-            <stop offset="1" stopColor="#c4923f" />
-          </linearGradient>
         </defs>
         <rect x="58" y="8" width="44" height="22" rx="4" fill={`url(#${raw}-cap)`} />
         <rect x="70" y="28" width="20" height="16" fill={`url(#${raw}-cap)`} />
         <rect x="28" y="46" width="104" height="168" rx="10" fill={`url(#${raw}-glass)`} stroke="#d4b06a" strokeWidth="2" />
         <path d="M46 70 h10" stroke="#fff6df" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" />
-        <text x="80" y="148" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="42" fill={`url(#${raw}-mark)`}>Z</text>
+        <image href={logoUrl} x="36" y="102" width="88" height="58" preserveAspectRatio="xMidYMid meet" />
       </svg>
     )
   }

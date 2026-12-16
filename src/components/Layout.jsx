@@ -106,10 +106,8 @@ export function BottomNav() {
 export function Shell({ title, nav = false, home = false, children }) {
   const reduce = useReducedMotion()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const { user, pendingNotice, impersonating, leaveMemberDesk } = useAuth()
+  const { user, impersonating, leaveMemberDesk } = useAuth()
   const [returning, setReturning] = useState(false)
-  const showNotice = pendingNotice && user && user.account_status !== 'approved' && pathname !== '/review'
 
   async function returnToHouse() {
     setReturning(true)
@@ -143,9 +141,6 @@ export function Shell({ title, nav = false, home = false, children }) {
                 {returning ? 'Returning…' : 'Back to admin'}
               </button>
             </div>
-          )}
-          {showNotice && (
-            <p className="form-ok pending-banner" role="status">We will message you on WhatsApp when the account is approved.</p>
           )}
           {children}
         </motion.main>
