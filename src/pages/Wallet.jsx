@@ -45,20 +45,6 @@ export default function WalletPage() {
     }
   }
 
-  async function transferReward() {
-    setBusy(true)
-    setError('')
-    try {
-      const { data } = await api.post('/wallet/reward-transfer/')
-      setWallet(data)
-      setNote('Reward moved into your current balance.')
-    } catch (err) {
-      setError(errorText(err))
-    } finally {
-      setBusy(false)
-    }
-  }
-
   const close = useCallback(() => setOpen(false), [])
 
   return (
@@ -95,10 +81,6 @@ export default function WalletPage() {
           </section>
           <div className="stack-gap" style={{ marginTop: 16 }}>
             <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
-            {nextAmount > 0 && <p className="center" style={{ color: '#8d7344' }}>Next withdrawal is exactly {pkr(nextAmount, 0)}.</p>}
-            <button className="dark-btn" type="button" disabled={busy || Number(wallet.reward) <= 0} onClick={transferReward}>
-              Move reward into balance
-            </button>
           </div>
           <section className="history">
             <h2>Withdrawal History</h2>
@@ -119,7 +101,7 @@ export default function WalletPage() {
         <Modal onClose={close}>
           <h2 className="page-title" style={{ fontSize: 30 }}>Withdraw</h2>
           <p className="lede" style={{ fontSize: 18 }}>
-            {nextAmount ? `This withdrawal must be exactly ${pkr(nextAmount, 0)}. ` : ''}The amount leaves your balance now and stays pending until the house approves it.
+            The amount leaves your balance now and stays pending until the house approves it.
           </p>
           {error && <p className="form-error">{error}</p>}
           <form onSubmit={withdraw}>
