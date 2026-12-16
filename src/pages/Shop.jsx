@@ -5,7 +5,8 @@ import { motion } from 'framer-motion'
 import api from '../api'
 import LiveReviews from '../components/LiveReviews'
 import { Shell } from '../components/Layout'
-import { Aside, Mark } from '../components/visuals'
+import logoUrl from '../assets/logo.png'
+import { Aside } from '../components/visuals'
 import { useAuth } from '../context/AuthContext'
 import { rise, stagger } from '../motion'
 import { errorText, pkr, saveTier } from '../utils'
@@ -100,7 +101,7 @@ export default function Shop() {
                         <h2>{product.name}</h2>
                         <i />
                       </span>
-                      <Mark />
+                      <img className="tier-logo" src={logoUrl} alt="" />
                       <p className="byline">{product.notes || company?.house_name}</p>
                       <p className="tier-price">{pkr(product.price, 0)}</p>
                       <span className="tier-volume">{product.volume_ml}ML</span>

@@ -186,7 +186,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .tier-rail .tier-card { scroll-snap-align: start; min-width: 0; }
 .tier-rail .tier-card-inner { padding: 22px 10px 16px; }
 .tier-rail .tier-name h2 { font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .08em; }
-.tier-rail .tier-mark { width: 64px; }
+.tier-rail .tier-logo { width: 78px; }
 .tier-rail .byline { font-size: 14px; }
 .tier-rail .tier-price { font-size: 18px; margin: 4px 0 0; }
 .tier-arrow {
@@ -407,6 +407,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .tier-name i::before { left: 0; }
 .tier-name i::after { right: 0; }
 .tier-mark { width: 42px; margin: 10px auto 0; display: block; }
+.tier-logo { display: block; width: 108px; height: auto; margin: 8px auto 0; }
 .byline {
   text-align: center;
   font-family: "Cormorant Garamond", serif;
