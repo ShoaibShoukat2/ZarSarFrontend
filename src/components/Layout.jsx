@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Home, Package, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { mediaUrl } from '../api'
 import { waLink } from '../utils'
 import GiftCelebration from './GiftCelebration'
 import { Botanicals, Logo, WhatsAppGlyph } from './visuals'
@@ -48,7 +49,7 @@ export function Header({ home: homeScreen = false }) {
       <div className="header-actions">
         {homeScreen && user ? (
           <Link to="/profile" className="home-avatar" aria-label="Profile">
-            <UserRound size={20} strokeWidth={1.8} />
+            {user.photo ? <img src={mediaUrl(user.photo)} alt="" /> : <UserRound size={20} strokeWidth={1.8} />}
             {user.unread_count > 0 && <i className="dot" />}
           </Link>
         ) : (

@@ -123,7 +123,7 @@ export default function Shop() {
           <p className="foot-links">
             <Link to="/login">Member login</Link>
             <span aria-hidden="true">·</span>
-            <Link to="/about">Our house</Link>
+            <Link to="/about">About Us</Link>
           </p>
         </div>
       </div>

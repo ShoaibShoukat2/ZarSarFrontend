@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ArrowRight, CalendarCheck, Crown, MessageSquare, Package, Shield,
+  ArrowRight, CalendarCheck, Crown, Info, MessageSquare, Package, Shield,
   ShoppingBag, ShoppingCart, TrendingUp, Users, Wallet,
 } from 'lucide-react'
 import api from '../api'
@@ -176,6 +176,9 @@ export default function Dashboard() {
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={ShoppingBag} title="Shopping Link" action="Visit" to="/shop" />
+          </motion.div>
+          <motion.div variants={rise}>
+            <Tile icon={Info} title="About Us" action="Read" to="/about" />
           </motion.div>
         </motion.div>
       </div>

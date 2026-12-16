@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import api from '../api'
+import api, { mediaUrl } from '../api'
 import { Shell } from '../components/Layout'
 import { DarkButton, Field } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
@@ -36,6 +36,34 @@ export default function Profile() {
     return (event) => setForm((current) => ({ ...current, [key]: event.target.value }))
   }
 
+  async function onPhoto(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      setError('Choose a JPG, PNG, or WEBP photo.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Photo must be under 5MB.')
+      return
+    }
+    const body = new FormData()
+    body.append('photo', file)
+    setBusy(true)
+    setSaved(false)
+    setError('')
+    try {
+      const { data } = await api.post('/auth/photo/', body)
+      setUser(data)
+      setSaved(true)
+    } catch (err) {
+      setError(errorText(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function save(event) {
     event.preventDefault()
     setBusy(true)
@@ -55,7 +83,11 @@ export default function Profile() {
   return (
     <Shell title="Profile" nav={user.account_status === 'approved'}>
       <div className="narrow">
-        <div className="avatar" aria-hidden="true">{initials(user.full_name)}</div>
+        <label className="avatar avatar-pick">
+          {user.photo ? <img src={mediaUrl(user.photo)} alt="" /> : initials(user.full_name)}
+          <input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={onPhoto} />
+          <span>{busy ? 'Saving' : 'Photo'}</span>
+        </label>
         <h1 className="page-title" style={{ marginBottom: 6 }}>{user.full_name}</h1>
         <p className="center"><span className="rank-badge">{user.rank?.label || 'Bronze Seller'}</span></p>
         <p className="center" style={{ color: '#8d7344', marginTop: 8 }}>
