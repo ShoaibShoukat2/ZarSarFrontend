@@ -14,7 +14,7 @@ import WalletPage from './pages/Wallet'
 import Sales from './pages/Sales'
 import Reorder from './pages/Reorder'
 import Tasks from './pages/Tasks'
-import Certificates from './pages/Certificates'
+import Reviews from './pages/Reviews'
 import About from './pages/About'
 import Settings from './pages/Settings'
 import Trace from './pages/Trace'
@@ -31,7 +31,8 @@ import Withdrawals from './pages/admin/Withdrawals'
 import Wallets from './pages/admin/Wallets'
 import AdminSales from './pages/admin/Sales'
 import AdminTasks from './pages/admin/Tasks'
-import AdminCertificates from './pages/admin/Certificates'
+import AdminReviews from './pages/admin/Reviews'
+import Inventory from './pages/admin/Inventory'
 import Notices from './pages/admin/Notices'
 import House from './pages/admin/House'
 
@@ -56,7 +57,7 @@ export default function App() {
       <Route path="/sales" element={<Guard allow={['approved']}><Sales /></Guard>} />
       <Route path="/reorder" element={<Guard allow={['approved']}><Reorder /></Guard>} />
       <Route path="/tasks" element={<Guard allow={['approved']}><Tasks /></Guard>} />
-      <Route path="/certificates" element={<Guard allow={['approved']}><Certificates /></Guard>} />
+      <Route path="/reviews" element={<Guard allow={['approved']}><Reviews /></Guard>} />
       <Route path="/settings" element={<Guard><Settings /></Guard>} />
       <Route path="/trace" element={<Guard><Trace /></Guard>} />
       <Route path="/profile" element={<Guard><Profile /></Guard>} />
@@ -64,6 +65,7 @@ export default function App() {
         <Route index element={<Overview />} />
         <Route path="members" element={<Members />} />
         <Route path="products" element={<Products />} />
+        <Route path="inventory" element={<Inventory />} />
         <Route path="dispatch" element={<Dispatch />} />
         <Route path="orders" element={<Orders />} />
         <Route path="payments" element={<Payments />} />
@@ -71,7 +73,7 @@ export default function App() {
         <Route path="wallets" element={<Wallets />} />
         <Route path="sales" element={<AdminSales />} />
         <Route path="tasks" element={<AdminTasks />} />
-        <Route path="certificates" element={<AdminCertificates />} />
+        <Route path="reviews" element={<AdminReviews />} />
         <Route path="notices" element={<Notices />} />
         <Route path="house" element={<House />} />
       </Route>

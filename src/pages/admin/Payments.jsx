@@ -9,6 +9,7 @@ export default function Payments() {
   const { lookups, refresh } = useOutletContext()
   const list = useList('/admin/payments/')
   const [shot, setShot] = useState(null)
+  const [detail, setDetail] = useState(null)
   const [reject, setReject] = useState(null)
   const [note, setNote] = useState('')
   const [rejectNote, setRejectNote] = useState('')
@@ -55,6 +56,7 @@ export default function Payments() {
         placeholder="Search transaction, sender, tracking"
       />
       <HouseTable
+        className="pay-board"
         empty="No payments submitted."
         rows={list.rows}
         columns={[
@@ -62,6 +64,7 @@ export default function Payments() {
             <div>
               <strong>{row.member_name || row.member_email}</strong>
               <div className="muted">{row.order_code} · {row.product_name}</div>
+              <button type="button" className="pay-details" onClick={() => setDetail(row)}>Details</button>
             </div>
           ) },
           { label: 'Transfer', render: (row) => (
@@ -86,6 +89,35 @@ export default function Payments() {
           ) },
         ]}
       />
+      {detail && (
+        <Modal onClose={() => setDetail(null)}>
+          <h2 className="page-title" style={{ fontSize: 28 }}>{detail.member_name || 'Member'}</h2>
+          <dl className="detail-list">
+            <div><dt>Phone</dt><dd>{detail.member_phone || '—'}</dd></div>
+            <div><dt>Email</dt><dd>{detail.member_email || '—'}</dd></div>
+            <div><dt>Username</dt><dd>{detail.member_username || '—'}</dd></div>
+            <div><dt>Password</dt><dd>Encrypted. It cannot be opened.</dd></div>
+            <div><dt>Upliner</dt><dd>{detail.upliner_name || 'No upliner'}</dd></div>
+            <div><dt>Upliner email</dt><dd>{detail.upliner_email || '—'}</dd></div>
+            <div>
+              <dt>Upliner team</dt>
+              <dd>
+                {detail.upliner_team?.length ? detail.upliner_team.map((member) => (
+                  <span key={member.email}>{member.name} · {member.email}</span>
+                )) : 'No team yet'}
+              </dd>
+            </div>
+          </dl>
+          {detail.screenshot_url ? (
+            <button type="button" className="detail-shot" onClick={() => { setDetail(null); setShot(detail) }}>
+              <img src={mediaUrl(detail.screenshot_url)} alt="Payment screenshot" />
+            </button>
+          ) : <p className="muted">No payment screenshot.</p>}
+          <div className="house-form-actions">
+            <button type="button" className="ghost" onClick={() => setDetail(null)}>Close</button>
+          </div>
+        </Modal>
+      )}
       {shot && (
         <Modal wide onClose={() => setShot(null)}>
           <h2 className="page-title" style={{ fontSize: 28 }}>Receipt {shot.transaction_id}</h2>

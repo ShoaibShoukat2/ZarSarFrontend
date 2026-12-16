@@ -57,6 +57,11 @@ export default function Profile() {
       <div className="narrow">
         <div className="avatar" aria-hidden="true">{initials(user.full_name)}</div>
         <h1 className="page-title" style={{ marginBottom: 6 }}>{user.full_name}</h1>
+        <p className="center"><span className="rank-badge">{user.rank?.label || 'Bronze Seller'}</span></p>
+        <p className="center" style={{ color: '#8d7344', marginTop: 8 }}>
+          {user.rank?.sales || 0} verified sales
+          {user.rank?.next ? ` · ${user.rank.next.remaining} more for ${user.rank.next.label}` : ''}
+        </p>
         <p className="center"><span className="pill">{user.account_status.replace('_', ' ')}</span></p>
         <p className="center" style={{ color: '#8d7344', marginTop: 8 }}>{user.email}</p>
         <p className="center" style={{ color: '#8d7344' }}>Code {user.referral_code}</p>

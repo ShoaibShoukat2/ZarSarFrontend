@@ -27,6 +27,8 @@ export default function Overview() {
     ['Commissions', stats.commission_paid, `/admin/sales`, 'Paid to members'],
     ['Wallet float', stats.wallet_float, `/admin/wallets`, 'Current balances'],
     ['Approved today', stats.approved_today, `/admin/dispatch`, 'Add tracking IDs'],
+    ['Inventory low', stats.low_stock, `/admin/inventory`, 'Bottles at or below alert'],
+    ['Reviews waiting', stats.pending_reviews, `/admin/reviews`, 'Publish member reviews'],
   ] : []
 
   return (

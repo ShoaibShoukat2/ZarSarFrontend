@@ -26,8 +26,15 @@ api.interceptors.response.use(
   (error) => {
     const url = error.config?.url || ''
     if (error.response?.status === 401 && !url.includes('/auth/login')) {
+      const staffToken = localStorage.getItem('zarsar_admin_token')
       localStorage.removeItem('zarsar_token')
-      window.dispatchEvent(new Event('zarsar-unauthorized'))
+      if (staffToken) {
+        localStorage.setItem('zarsar_token', staffToken)
+        localStorage.removeItem('zarsar_admin_token')
+        window.dispatchEvent(new Event('zarsar-restore-admin'))
+      } else {
+        window.dispatchEvent(new Event('zarsar-unauthorized'))
+      }
     }
     return Promise.reject(error)
   },

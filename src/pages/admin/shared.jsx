@@ -63,12 +63,12 @@ export function Toolbar({ q, setQ, placeholder, status, setStatus, statuses, onC
   )
 }
 
-export function HouseTable({ columns, rows, empty = 'Nothing here yet.' }) {
+export function HouseTable({ columns, rows, empty = 'Nothing here yet.', className }) {
   if (!rows) return <div className="skeleton house-skel" />
   if (!rows.length) return <p className="center house-empty">{empty}</p>
   return (
     <div className="house-scroll">
-      <table className="house-table">
+      <table className={['house-table', className].filter(Boolean).join(' ')}>
         <thead>
           <tr>
             {columns.map((col) => <th key={col.key || col.label}>{col.label}</th>)}

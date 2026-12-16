@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import api from '../api'
+import LiveReviews from '../components/LiveReviews'
 import { Shell } from '../components/Layout'
 import { Aside, Mark } from '../components/visuals'
 import { useAuth } from '../context/AuthContext'
@@ -11,7 +13,9 @@ import { errorText, pkr, saveTier } from '../utils'
 export default function Shop() {
   const navigate = useNavigate()
   const { user, company } = useAuth()
+  const rail = useRef(null)
   const [products, setProducts] = useState([])
+  const [dot, setDot] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -29,6 +33,22 @@ export default function Shop() {
     if (!user) navigate('/signup')
     else if (user.account_status === 'under_review') navigate('/review')
     else navigate('/payment')
+  }
+
+  function scrollRail(dir) {
+    const node = rail.current
+    if (!node) return
+    const card = node.querySelector('.tier-card')
+    const step = card ? card.getBoundingClientRect().width + 10 : 180
+    node.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
+  function onRailScroll() {
+    const node = rail.current
+    if (!node) return
+    const card = node.querySelector('.tier-card')
+    const step = card ? card.getBoundingClientRect().width + 10 : 1
+    setDot(Math.round(node.scrollLeft / step))
   }
 
   return (
@@ -51,31 +71,54 @@ export default function Shop() {
           {!loading && products.length === 0 && !error && (
             <p className="center">The house has not listed a bottle yet.</p>
           )}
-          <motion.div className="tier-stack" variants={stagger} initial="hidden" animate="show">
-            {products.map((product) => (
-              <motion.button
-                key={product.slug}
-                type="button"
-                className="tier-card"
-                variants={rise}
-                onClick={() => choose(product)}
-                whileTap={{ scale: 0.985 }}
+          {!loading && products.length > 0 && (
+            <div className="tier-rail-wrap">
+              <button type="button" className="tier-arrow prev" aria-label="Previous bottle" onClick={() => scrollRail(-1)}>
+                <ChevronLeft size={18} />
+              </button>
+              <motion.div
+                className="tier-rail"
+                ref={rail}
+                onScroll={onRailScroll}
+                variants={stagger}
+                initial="hidden"
+                animate="show"
               >
-                <span className="tier-card-inner">
-                  <span className="seal" aria-hidden="true" />
-                  <span className="tier-name">
-                    <i />
-                    <h2>{product.name}</h2>
-                    <i />
-                  </span>
-                  <Mark />
-                  <p className="byline">{product.notes || company?.house_name}</p>
-                  <p className="tier-price">{pkr(product.price, 0)}</p>
-                  <span className="tier-volume">{product.volume_ml}ML</span>
-                </span>
-              </motion.button>
-            ))}
-          </motion.div>
+                {products.map((product) => (
+                  <motion.button
+                    key={product.slug}
+                    type="button"
+                    className="tier-card"
+                    variants={rise}
+                    onClick={() => choose(product)}
+                    whileTap={{ scale: 0.985 }}
+                  >
+                    <span className="tier-card-inner">
+                      <span className="seal" aria-hidden="true" />
+                      <span className="tier-name">
+                        <i />
+                        <h2>{product.name}</h2>
+                        <i />
+                      </span>
+                      <Mark />
+                      <p className="byline">{product.notes || company?.house_name}</p>
+                      <p className="tier-price">{pkr(product.price, 0)}</p>
+                      <span className="tier-volume">{product.volume_ml}ML</span>
+                    </span>
+                  </motion.button>
+                ))}
+              </motion.div>
+              <button type="button" className="tier-arrow next" aria-label="Next bottle" onClick={() => scrollRail(1)}>
+                <ChevronRight size={18} />
+              </button>
+              <div className="tier-dots" aria-hidden="true">
+                {products.map((product, index) => (
+                  <i key={product.slug} className={index === dot ? 'on' : undefined} />
+                ))}
+              </div>
+            </div>
+          )}
+          <LiveReviews />
           <p className="foot-links">
             <Link to="/login">Member login</Link>
             <span aria-hidden="true">·</span>

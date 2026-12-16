@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  Award, Banknote, Bell, Boxes, ClipboardList, LayoutDashboard,
+  Banknote, Bell, Boxes, ClipboardList, Layers, LayoutDashboard, MessageSquare,
   LogOut, Menu, Package, Settings2, Shield, Truck, Users, Wallet, Warehouse,
 } from 'lucide-react'
 import api from '../../api'
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/admin/members', label: 'Members', icon: Users, key: 'pending_review' },
   { to: '/admin/products', label: 'Products', icon: Boxes },
+  { to: '/admin/inventory', label: 'Inventory', icon: Layers, key: 'low_stock' },
   { to: '/admin/dispatch', label: 'Dispatch', icon: Truck, key: 'approved_today' },
   { to: '/admin/orders', label: 'Orders', icon: Package },
   { to: '/admin/payments', label: 'Payments', icon: Banknote, key: 'pending_payments' },
@@ -19,12 +20,12 @@ const NAV = [
   { to: '/admin/wallets', label: 'Wallets', icon: Wallet },
   { to: '/admin/sales', label: 'Sales', icon: ClipboardList },
   { to: '/admin/tasks', label: 'Tasks', icon: Shield },
-  { to: '/admin/certificates', label: 'Certificates', icon: Award },
+  { to: '/admin/reviews', label: 'Reviews', icon: MessageSquare, key: 'pending_reviews' },
   { to: '/admin/notices', label: 'Notices', icon: Bell },
   { to: '/admin/house', label: 'House', icon: Settings2 },
 ]
 
-const DOCK = ['/admin', '/admin/members', '/admin/orders', '/admin/payments']
+const DOCK = ['/admin', '/admin/inventory', '/admin/members', '/admin/reviews']
 
 function countFor(item, stats) {
   const count = item.key ? stats?.[item.key] : 0

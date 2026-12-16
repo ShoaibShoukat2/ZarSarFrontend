@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
   const [company, setCompany] = useState(null)
   const [loading, setLoading] = useState(true)
   const [pendingNotice, setPendingNotice] = useState(false)
+  const [impersonating, setImpersonating] = useState(() => Boolean(localStorage.getItem('zarsar_admin_token')))
 
   useEffect(() => {
     let live = true
@@ -31,11 +32,30 @@ export function AuthProvider({ children }) {
       }
     }
     boot()
-    const onUnauthorized = () => setUser(null)
+    const onUnauthorized = () => {
+      setUser(null)
+      setImpersonating(false)
+    }
+    const onRestoreAdmin = async () => {
+      try {
+        const { data } = await api.get('/auth/me/')
+        if (live) {
+          setUser(data)
+          setImpersonating(false)
+        }
+      } catch {
+        if (live) {
+          setUser(null)
+          setImpersonating(false)
+        }
+      }
+    }
     window.addEventListener('zarsar-unauthorized', onUnauthorized)
+    window.addEventListener('zarsar-restore-admin', onRestoreAdmin)
     return () => {
       live = false
       window.removeEventListener('zarsar-unauthorized', onUnauthorized)
+      window.removeEventListener('zarsar-restore-admin', onRestoreAdmin)
     }
   }, [])
 
@@ -47,6 +67,7 @@ export function AuthProvider({ children }) {
     setCompany,
     async login(email, password) {
       const { data } = await api.post('/auth/login/', { email, password })
+      sessionStorage.removeItem('zarsar_gift_later')
       localStorage.setItem('zarsar_token', data.access)
       setUser(data.user)
       return data.user
@@ -57,10 +78,35 @@ export function AuthProvider({ children }) {
       setUser(data.user)
       return data.user
     },
+    impersonating,
+    enterMemberDesk(access, member) {
+      const staffToken = localStorage.getItem('zarsar_token')
+      if (staffToken) localStorage.setItem('zarsar_admin_token', staffToken)
+      localStorage.setItem('zarsar_token', access)
+      setUser(member)
+      setImpersonating(true)
+      return member
+    },
+    async leaveMemberDesk() {
+      const staffToken = localStorage.getItem('zarsar_admin_token')
+      localStorage.removeItem('zarsar_admin_token')
+      setImpersonating(false)
+      if (!staffToken) {
+        localStorage.removeItem('zarsar_token')
+        setUser(null)
+        return null
+      }
+      localStorage.setItem('zarsar_token', staffToken)
+      const { data } = await api.get('/auth/me/')
+      setUser(data)
+      return data
+    },
     logout() {
       localStorage.removeItem('zarsar_token')
+      localStorage.removeItem('zarsar_admin_token')
       setUser(null)
       setPendingNotice(false)
+      setImpersonating(false)
     },
     pendingNotice,
     setPendingNotice,
@@ -70,7 +116,7 @@ export function AuthProvider({ children }) {
       if (data.account_status === 'approved') setPendingNotice(false)
       return data
     },
-  }), [user, company, loading, pendingNotice])
+  }), [user, company, loading, pendingNotice, impersonating])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

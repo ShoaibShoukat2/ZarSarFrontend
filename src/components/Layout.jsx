@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Home, Package, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { waLink } from '../utils'
+import GiftCelebration from './GiftCelebration'
 import { Botanicals, Logo, WhatsAppGlyph } from './visuals'
 
 export function Header({ home: homeScreen = false }) {
@@ -104,9 +105,23 @@ export function BottomNav() {
 
 export function Shell({ title, nav = false, home = false, children }) {
   const reduce = useReducedMotion()
+  const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { user, pendingNotice } = useAuth()
+  const { user, pendingNotice, impersonating, leaveMemberDesk } = useAuth()
+  const [returning, setReturning] = useState(false)
   const showNotice = pendingNotice && user && user.account_status !== 'approved' && pathname !== '/review'
+
+  async function returnToHouse() {
+    setReturning(true)
+    try {
+      await leaveMemberDesk()
+      navigate('/admin/members')
+    } catch {
+      navigate('/login')
+    } finally {
+      setReturning(false)
+    }
+  }
   useEffect(() => {
     document.title = title ? `${title} · ZarSar` : 'ZarSar · Scent & Network'
   }, [title])
@@ -121,6 +136,14 @@ export function Shell({ title, nav = false, home = false, children }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
+          {impersonating && (
+            <div className="desk-return" role="status">
+              <span>Inside {user?.full_name || user?.email || 'this member'}’s account</span>
+              <button type="button" onClick={returnToHouse} disabled={returning}>
+                {returning ? 'Returning…' : 'Back to admin'}
+              </button>
+            </div>
+          )}
           {showNotice && (
             <p className="form-ok pending-banner" role="status">We will message you on WhatsApp when the account is approved.</p>
           )}
@@ -128,6 +151,7 @@ export function Shell({ title, nav = false, home = false, children }) {
         </motion.main>
       </div>
       {nav && <BottomNav />}
+      {user?.account_status === 'approved' && <GiftCelebration />}
     </div>
   )
 }

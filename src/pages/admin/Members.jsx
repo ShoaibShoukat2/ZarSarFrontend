@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import api from '../../api'
+import { useAuth } from '../../context/AuthContext'
 import { errorText, formatDate } from '../../utils'
 import {
   ConfirmModal, EditModal, HouseTable, RowActions, StatusPill, Toolbar, memberLabel, optionize, useList,
@@ -13,6 +14,8 @@ const EMPTY = {
 }
 
 export default function Members() {
+  const navigate = useNavigate()
+  const { enterMemberDesk } = useAuth()
   const { lookups, refresh } = useOutletContext()
   const list = useList('/admin/members/')
   const [form, setForm] = useState(null)
@@ -81,6 +84,20 @@ export default function Members() {
     }
   }
 
+  async function openDesk(row) {
+    list.setBusy(true)
+    list.setError('')
+    try {
+      const { data } = await api.post(`/admin/members/${row.id}/login/`)
+      enterMemberDesk(data.access, data.user)
+      navigate('/dashboard')
+    } catch (err) {
+      list.setError(errorText(err))
+    } finally {
+      list.setBusy(false)
+    }
+  }
+
   async function remove() {
     list.setBusy(true)
     try {
@@ -125,7 +142,11 @@ export default function Members() {
           { label: 'Bottle', render: (row) => row.tier?.name || '—' },
           { label: 'Joined', render: (row) => formatDate(row.date_joined) },
           { label: '', narrow: true, render: (row) => (
-            <RowActions onEdit={() => openEdit(row)} onDelete={() => setConfirm(row)} />
+            <RowActions onEdit={() => openEdit(row)} onDelete={() => setConfirm(row)}>
+              {row.account_status === 'approved' && row.is_active && (
+                <button type="button" className="ghost tiny" onClick={() => openDesk(row)}>Login</button>
+              )}
+            </RowActions>
           ) },
         ]}
       />

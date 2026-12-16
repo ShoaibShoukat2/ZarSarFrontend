@@ -16,7 +16,7 @@ export default function WalletPage() {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const bank = company?.bank_name || ''
-  const floor = company?.min_withdraw ? Number(company.min_withdraw) : 0
+  const nextAmount = wallet?.next_withdrawal ? Number(wallet.next_withdrawal) : 0
   const [form, setForm] = useState({ amount: '', bank_name: '', account_title: '', account_number: '' })
 
   const load = useCallback(async () => {
@@ -82,6 +82,18 @@ export default function WalletPage() {
             ))}
           </motion.div>
           <section className="history">
+            <h2>Wallet history</h2>
+            <div className="history-scroll">
+              {(!wallet.entries || wallet.entries.length === 0) && <p className="center">No bonuses yet.</p>}
+              {wallet.entries?.map((item) => (
+                <div className="history-row" key={item.id}>
+                  <span>{formatDate(item.created_at)} · {item.note} · {pkr(item.amount, 0)}</span>
+                  <span className="check" aria-hidden="true"><Check size={14} /></span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="history">
             <h2>Withdrawal History</h2>
             <div className="history-scroll">
               {wallet.withdrawals.length === 0 && <p className="center">No withdrawals yet.</p>}
@@ -95,7 +107,8 @@ export default function WalletPage() {
             <div className="history-more" aria-hidden="true"><ChevronDown size={16} /></div>
           </section>
           <div className="stack-gap" style={{ marginTop: 16 }}>
-            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
+            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
+            {nextAmount > 0 && <p className="center" style={{ color: '#8d7344' }}>Next withdrawal is exactly {pkr(nextAmount, 0)}.</p>}
             <button className="dark-btn" type="button" disabled={busy || Number(wallet.reward) <= 0} onClick={transferReward}>
               Move reward into balance
             </button>
@@ -106,7 +119,7 @@ export default function WalletPage() {
         <Modal onClose={close}>
           <h2 className="page-title" style={{ fontSize: 30 }}>Withdraw</h2>
           <p className="lede" style={{ fontSize: 18 }}>
-            {floor ? `Minimum ${pkr(floor, 0)}. ` : ''}The amount leaves your balance now and stays pending until the house approves it.
+            {nextAmount ? `This withdrawal must be exactly ${pkr(nextAmount, 0)}. ` : ''}The amount leaves your balance now and stays pending until the house approves it.
           </p>
           {error && <p className="form-error">{error}</p>}
           <form onSubmit={withdraw}>

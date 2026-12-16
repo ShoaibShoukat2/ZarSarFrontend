@@ -19,13 +19,17 @@ export default function About() {
     : ''
 
   return (
-    <Shell title="About the house" nav={user?.account_status === 'approved'}>
+    <Shell title="About Us" nav={user?.account_status === 'approved'}>
       <div className="narrow">
-        <p className="page-kicker center">{company?.house_name}</p>
-        <h1 className="page-title">{company?.tagline}</h1>
+        <p className="page-kicker center">About Us</p>
+        <h1 className="page-title">ZarSar Scents & Network</h1>
         <div className="review-copy" style={{ marginBottom: 22 }}>
-          {company?.about_intro && <p>{company.about_intro}</p>}
-          {company?.about_network && <p>{company.about_network}</p>}
+          <h2>A Great Personality Deserves a Remarkable Fragrance!</h2>
+          <p>At ZarSar, we believe the right fragrance speaks before you do. Our unique fragrances are designed to add confidence, elegance, and a lasting impression to your personality. Because your presence deserves to be remembered!</p>
+          <p>But ZarSar is more than just a fragrance brand. We are building a community of 100,000+ trusted customers and users, while creating earning opportunities for thousands of people through our product-selling network.</p>
+          <p>Join ZarSar, promote our fragrances, build your own network, and earn commissions on successful sales.</p>
+          <p>Our Vision: Quality Fragrances, Lasting Trust & Opportunities for Everyone.</p>
+          <p>ZarSar – Wear the Fragrance. Own the Impression. Build Your Future!</p>
         </div>
         <div className="steps">
           {chooseLine && <div className="step"><b>1</b><div><h3>Choose</h3><p>{chooseLine}</p></div></div>}
