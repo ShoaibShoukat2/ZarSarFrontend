@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import api from '../api'
 import LiveReviews from '../components/LiveReviews'
@@ -14,9 +13,7 @@ import { errorText, pkr, saveTier } from '../utils'
 export default function Shop() {
   const navigate = useNavigate()
   const { user, company } = useAuth()
-  const rail = useRef(null)
   const [products, setProducts] = useState([])
-  const [dot, setDot] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -34,22 +31,6 @@ export default function Shop() {
     if (!user) navigate('/signup')
     else if (user.account_status === 'under_review') navigate('/review')
     else navigate('/payment')
-  }
-
-  function scrollRail(dir) {
-    const node = rail.current
-    if (!node) return
-    const card = node.querySelector('.tier-card')
-    const step = card ? card.getBoundingClientRect().width + 10 : 180
-    node.scrollBy({ left: dir * step, behavior: 'smooth' })
-  }
-
-  function onRailScroll() {
-    const node = rail.current
-    if (!node) return
-    const card = node.querySelector('.tier-card')
-    const step = card ? card.getBoundingClientRect().width + 10 : 1
-    setDot(Math.round(node.scrollLeft / step))
   }
 
   return (
@@ -74,13 +55,8 @@ export default function Shop() {
           )}
           {!loading && products.length > 0 && (
             <div className="tier-rail-wrap">
-              <button type="button" className="tier-arrow prev" aria-label="Previous bottle" onClick={() => scrollRail(-1)}>
-                <ChevronLeft size={18} />
-              </button>
               <motion.div
                 className="tier-rail"
-                ref={rail}
-                onScroll={onRailScroll}
                 variants={stagger}
                 initial="hidden"
                 animate="show"
@@ -109,14 +85,6 @@ export default function Shop() {
                   </motion.button>
                 ))}
               </motion.div>
-              <button type="button" className="tier-arrow next" aria-label="Next bottle" onClick={() => scrollRail(1)}>
-                <ChevronRight size={18} />
-              </button>
-              <div className="tier-dots" aria-hidden="true">
-                {products.map((product, index) => (
-                  <i key={product.slug} className={index === dot ? 'on' : undefined} />
-                ))}
-              </div>
             </div>
           )}
           <LiveReviews />

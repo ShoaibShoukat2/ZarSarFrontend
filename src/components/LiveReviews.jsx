@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BadgeCheck, Crown, Star } from 'lucide-react'
-import api from '../api'
+import api, { mediaUrl } from '../api'
 import { Bottle } from './visuals'
 
 function initials(name) {
@@ -37,7 +37,9 @@ export default function LiveReviews() {
       <div className="live-list">
         {rows?.map((row, index) => (
           <article className="live-row" key={row.id}>
-            <span className="live-ava" aria-hidden="true">{initials(row.member_name)}</span>
+            <span className="live-ava" aria-hidden="true">
+              {row.photo ? <img src={mediaUrl(row.photo)} alt="" /> : initials(row.member_name)}
+            </span>
             <div className="live-copy">
               <div className="live-top">
                 <strong>
