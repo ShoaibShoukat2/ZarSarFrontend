@@ -14,6 +14,7 @@ import WalletPage from './pages/Wallet'
 import Sales from './pages/Sales'
 import Reorder from './pages/Reorder'
 import Tasks from './pages/Tasks'
+import Rank from './pages/Rank'
 import Reviews from './pages/Reviews'
 import About from './pages/About'
 import Settings from './pages/Settings'
@@ -57,6 +58,7 @@ export default function App() {
       <Route path="/sales" element={<Guard allow={['approved']}><Sales /></Guard>} />
       <Route path="/reorder" element={<Guard allow={['approved']}><Reorder /></Guard>} />
       <Route path="/tasks" element={<Guard allow={['approved']}><Tasks /></Guard>} />
+      <Route path="/rank" element={<Guard allow={['approved']}><Rank /></Guard>} />
       <Route path="/reviews" element={<Guard allow={['approved']}><Reviews /></Guard>} />
       <Route path="/settings" element={<Guard><Settings /></Guard>} />
       <Route path="/trace" element={<Guard><Trace /></Guard>} />
