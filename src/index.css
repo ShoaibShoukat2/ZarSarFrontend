@@ -252,6 +252,39 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   background: rgba(176, 137, 72, .35);
 }
 .tier-dots i.on { width: 16px; background: #c6a15a; }
+.review-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid;
+}
+.review-status-box strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.review-status-box span {
+  font-size: 13px;
+  opacity: .85;
+  line-height: 1.45;
+}
+.review-status-box.pending {
+  background: rgba(176,137,72,.1);
+  border-color: rgba(176,137,72,.4);
+  color: #c6a15a;
+}
+.review-status-box.approved {
+  background: rgba(74,180,100,.08);
+  border-color: rgba(74,180,100,.35);
+  color: #4ab464;
+}
+.review-status-box.rejected {
+  background: rgba(220,60,60,.08);
+  border-color: rgba(220,60,60,.35);
+  color: #e05555;
+}
 .live-reviews {
   margin: 8px 0 18px;
   border-radius: 22px;

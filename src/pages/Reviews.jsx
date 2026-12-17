@@ -26,7 +26,7 @@ function Stars({ value, onPick, size = 18 }) {
 }
 
 export default function Reviews() {
-  const [mine, setMine] = useState(null)
+  const [mine, setMine] = useState(undefined)   // undefined = still loading
   const [rating, setRating] = useState(5)
   const [body, setBody] = useState('')
   const [error, setError] = useState('')
@@ -34,10 +34,21 @@ export default function Reviews() {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    api.get('/reviews/mine/').then((response) => setMine(response.data.review || null)).catch(() => {})
+    api.get('/reviews/mine/')
+      .then((response) => {
+        const review = response.data.review || null
+        setMine(review)
+        // Pre-fill form if rejected so member can rewrite easily
+        if (review?.status === 'rejected') {
+          setRating(review.rating || 5)
+          setBody(review.body || '')
+        }
+      })
+      .catch(() => setMine(null))
   }, [])
 
-  const canWrite = !mine || mine.status !== 'pending'
+  // Show form only if: no review yet, OR the previous one was rejected
+  const canWrite = mine === null || mine?.status === 'rejected'
 
   async function submit(event) {
     event.preventDefault()
@@ -48,7 +59,7 @@ export default function Reviews() {
       const { data } = await api.post('/reviews/mine/', { rating, body })
       setMine(data.review)
       setBody('')
-      setNote('Sent to the house. It will appear here after approval.')
+      setNote('Review sent. It will appear here once the house approves it.')
     } catch (err) {
       setError(errorText(err))
     } finally {
@@ -59,26 +70,46 @@ export default function Reviews() {
   return (
     <Shell title="Reviews" nav>
       <h1 className="page-title">Reviews</h1>
-      <p className="lede">Approved members can share how the bottle wears. The house publishes what other members will see.</p>
+      <p className="lede">Share your experience. The house reviews each submission before it goes live.</p>
+
       {error && <p className="form-error">{error}</p>}
       {note && <p className="form-ok">{note}</p>}
 
       {mine?.status === 'pending' && (
-        <p className="form-ok">Your review is waiting for house approval.</p>
+        <div className="review-status-box pending">
+          <strong>Waiting for approval</strong>
+          <span>Your review is with the house. It will appear publicly once approved.</span>
+        </div>
       )}
       {mine?.status === 'approved' && (
-        <p className="form-ok">Your review is live. A new one replaces it after the house approves it.</p>
+        <div className="review-status-box approved">
+          <strong>Your review is live</strong>
+          <span>Thank you! You can submit a new one anytime — it replaces this after the house approves it.</span>
+        </div>
       )}
       {mine?.status === 'rejected' && (
-        <p className="form-error">{mine.status_note || 'Please rewrite your review and send it again.'}</p>
+        <div className="review-status-box rejected">
+          <strong>Needs a rewrite</strong>
+          <span>{mine.status_note || 'Please edit your review and send it again.'}</span>
+        </div>
       )}
 
-      {canWrite && (
+      {/* Show form only when allowed */}
+      {mine !== undefined && canWrite && (
         <form className="narrow" onSubmit={submit} style={{ marginBottom: 28 }}>
-          <p className="house-label">Your rating</p>
+          <p className="house-label" style={{ marginBottom: 6 }}>Your rating</p>
           <Stars value={rating} onPick={setRating} size={22} />
-          <Field as="textarea" rows={4} placeholder="How does the bottle wear?" value={body} onChange={(event) => setBody(event.target.value)} required />
-          <DarkButton type="submit" loading={busy}>Send for approval</DarkButton>
+          <Field
+            as="textarea"
+            rows={4}
+            placeholder="How does the bottle wear? Share your experience…"
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
+            required
+          />
+          <DarkButton type="submit" loading={busy}>
+            {mine?.status === 'rejected' ? 'Resubmit review' : 'Send for approval'}
+          </DarkButton>
         </form>
       )}
 
