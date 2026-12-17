@@ -15,7 +15,6 @@ export default function WalletPage() {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
-  const bank = company?.bank_name || ''
   const nextAmount = wallet?.next_withdrawal ? Number(wallet.next_withdrawal) : 0
   const [form, setForm] = useState({ amount: '', bank_name: '', account_title: '', account_number: '' })
 
@@ -37,7 +36,7 @@ export default function WalletPage() {
       setWallet(data)
       setOpen(false)
       setNote('Withdrawal requested. The amount has left your balance and waits for the house.')
-      setForm({ amount: '', bank_name: bank, account_title: '', account_number: '' })
+      setForm({ amount: '', bank_name: '', account_title: '', account_number: '' })
     } catch (err) {
       setError(errorText(err))
     } finally {
@@ -80,7 +79,7 @@ export default function WalletPage() {
             </div>
           </section>
           <div className="stack-gap" style={{ marginTop: 16 }}>
-            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: current.bank_name || bank })); setOpen(true) }}>Request withdrawal</button>
+            <button className="dark-btn" type="button" onClick={() => { setError(''); setForm((current) => ({ ...current, amount: nextAmount ? String(nextAmount) : current.amount, bank_name: '' })); setOpen(true) }}>Request withdrawal</button>
           </div>
           <section className="history">
             <h2>Withdrawal History</h2>
@@ -106,7 +105,19 @@ export default function WalletPage() {
           {error && <p className="form-error">{error}</p>}
           <form onSubmit={withdraw}>
             <Field placeholder="Amount" aria-label="Amount" inputMode="decimal" value={form.amount} onChange={(event) => setForm({ ...form, amount: event.target.value })} required />
-            <Field placeholder="Bank Name" aria-label="Bank name" value={form.bank_name} onChange={(event) => setForm({ ...form, bank_name: event.target.value })} required />
+            <div className="field">
+              <select
+                className="field-select"
+                aria-label="Payment method"
+                value={form.bank_name}
+                onChange={(event) => setForm({ ...form, bank_name: event.target.value })}
+                required
+              >
+                <option value="" disabled>Select Payment Method</option>
+                <option value="Easypaisa">Easypaisa</option>
+                <option value="JazzCash">JazzCash</option>
+              </select>
+            </div>
             <Field placeholder="Account Title" aria-label="Account title" value={form.account_title} onChange={(event) => setForm({ ...form, account_title: event.target.value })} required />
             <Field placeholder="Account Number" aria-label="Account number" value={form.account_number} onChange={(event) => setForm({ ...form, account_number: event.target.value })} required />
             <DarkButton type="submit" loading={busy}>Submit request</DarkButton>
