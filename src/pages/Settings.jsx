@@ -4,7 +4,7 @@ import api from '../api'
 import { Shell } from '../components/Layout'
 import { DarkButton, Field } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { errorText, waLink } from '../utils'
+import { errorText } from '../utils'
 
 export default function Settings() {
   const navigate = useNavigate()
@@ -14,7 +14,6 @@ export default function Settings() {
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
-  const chat = waLink(company)
 
   async function toggle(key) {
     const previous = user
@@ -77,10 +76,17 @@ export default function Settings() {
             <span>Open</span>
           </button>
         )}
-        {chat && (
-          <a className="setting-row" href={chat} target="_blank" rel="noreferrer">
-            <span>WhatsApp the house</span>
+        <div className="setting-section-label">Contact Us</div>
+        {company?.whatsapp && (
+          <a className="setting-row" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer">
+            <span>WhatsApp</span>
             <span>Open</span>
+          </a>
+        )}
+        {company?.gmail && (
+          <a className="setting-row" href={`mailto:${company.gmail}`}>
+            <span>Email</span>
+            <span>{company.gmail}</span>
           </a>
         )}
         <button

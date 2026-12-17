@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import api from '../api'
 import { Shell } from '../components/Layout'
 import { useAuth } from '../context/AuthContext'
-import { pkr, waLink } from '../utils'
+import { pkr } from '../utils'
 
 export default function About() {
   const { user, company } = useAuth()
   const [products, setProducts] = useState([])
   const rate = company?.commission_rate ? Number(company.commission_rate) : null
-  const chat = waLink(company)
 
   useEffect(() => {
     api.get('/products/').then((response) => setProducts(response.data)).catch(() => {})
@@ -41,7 +40,6 @@ export default function About() {
             The current referral share is {rate}% of a verified order placed through your link.
           </p>
         )}
-        {chat && <a className="dark-btn" href={chat} target="_blank" rel="noreferrer">WhatsApp the house</a>}
       </div>
     </Shell>
   )

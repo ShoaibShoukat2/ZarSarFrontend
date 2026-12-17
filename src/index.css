@@ -1379,6 +1379,14 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
   color: #3a2e22;
   cursor: pointer;
 }
+.setting-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #8d7344;
+  margin: 18px 0 6px 2px;
+}
 .steps { display: grid; gap: 12px; }
 .step {
   display: grid;
@@ -2357,43 +2365,94 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
 .yt-btn.is-done { animation: none; filter: drop-shadow(0 10px 18px rgba(232, 196, 120, .28)); }
 .yt-btn.is-done svg path { animation: none; }
 .yt-btn.is-busy { animation: yt-beat .7s ease-in-out infinite; }
-.brand-row {
+.brand-cards {
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 18px;
-  justify-content: center;
-}
-.brand-btn {
-  width: 74px;
-  border: 0;
-  background: transparent;
-  color: #f3e6c8;
-  font-size: 11px;
-  letter-spacing: .04em;
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  animation: promo-rise .7s ease both;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  padding: 0 4px;
 }
-.brand-btn span {
-  width: 54px;
-  height: 54px;
+.brand-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,252,247,.07);
+  border: 1px solid rgba(176,137,72,.28);
+  border-radius: 18px;
+  padding: 14px 14px 14px 16px;
+  animation: promo-rise .7s ease both;
+  transition: border-color .2s, background .2s;
+}
+.brand-card.is-done {
+  background: rgba(255,252,247,.04);
+  border-color: rgba(176,137,72,.15);
+  opacity: .7;
+}
+.brand-card-icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, .4);
+  background: rgba(0,0,0,.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
   animation: brand-pulse 2.8s ease-in-out infinite;
 }
-.brand-btn svg { width: 26px; height: 26px; }
-.brand-facebook span { background: #1877f2; }
-.brand-snapchat span { background: #fffc00; }
-.brand-tiktok span { background: #111; box-shadow: 0 0 0 1px rgba(37, 244, 238, .5), 0 10px 22px rgba(0, 0, 0, .45); }
-.brand-plain span { background: linear-gradient(145deg, #f8ecc8, #8d6730); color: #1a140c; }
-.brand-btn.is-done span { background: radial-gradient(circle at 40% 32%, #fff6df, #e0c17a 48%, #8d6a32); color: #1a140c; animation: none; }
-.brand-btn:disabled { cursor: default; }
+.brand-card.is-done .brand-card-icon {
+  background: radial-gradient(circle at 40% 32%, #fff6df, #e0c17a 48%, #8d6a32);
+  color: #1a140c;
+  animation: none;
+}
+.brand-card-icon svg { width: 24px; height: 24px; }
+.brand-facebook .brand-card-icon { background: #1877f2; }
+.brand-snapchat .brand-card-icon { background: #fffc00; }
+.brand-tiktok .brand-card-icon { background: #111; box-shadow: 0 0 0 1px rgba(37,244,238,.5), 0 6px 18px rgba(0,0,0,.45); }
+.brand-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.brand-card-body strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3e6c8;
+  line-height: 1.2;
+}
+.brand-card-body p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: rgba(243,230,200,.65);
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.brand-card-btn {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(176,137,72,.5);
+  background: transparent;
+  color: #d4a94a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.brand-card-btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.brand-card.is-done .brand-card-btn {
+  border-color: transparent;
+  color: rgba(176,137,72,.5);
+}
 .promo-note {
   position: relative;
   z-index: 1;
@@ -2441,5 +2500,5 @@ button.menu-card:disabled { opacity: .7; cursor: progress; }
 }
 @media (prefers-reduced-motion: reduce) {
   .promo-grain, .promo-spot, .promo-dust, .promo-logo, .promo-sheen,
-  .yt-btn, .yt-btn svg path, .brand-btn, .brand-btn span { animation: none; }
+  .yt-btn, .yt-btn svg path, .brand-card-icon { animation: none; }
 }

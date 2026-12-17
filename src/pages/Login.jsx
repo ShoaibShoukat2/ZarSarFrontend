@@ -5,7 +5,7 @@ import { Shell } from '../components/Layout'
 import { Aside } from '../components/visuals'
 import { DarkButton, Field, Loader } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { errorText, homeFor, waLink } from '../utils'
+import { errorText, homeFor } from '../utils'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -15,7 +15,6 @@ export default function Login() {
   const [show, setShow] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const chat = waLink(company)
 
   if (loading) return <Loader />
   if (user) return <Navigate to={homeFor(user)} replace />
@@ -60,12 +59,6 @@ export default function Login() {
           <DarkButton type="submit" loading={busy}>Enter</DarkButton>
           <p className="foot-links">
             <Link to="/shop">Choose a bottle</Link>
-            {chat && (
-              <>
-                <span aria-hidden="true">·</span>
-                <a href={chat} target="_blank" rel="noreferrer">Reset on WhatsApp</a>
-              </>
-            )}
           </p>
         </form>
       </div>

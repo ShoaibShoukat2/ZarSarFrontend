@@ -39,6 +39,7 @@ const GROUPS = [
     ['account_number', 'Account number'],
     ['account_holder', 'Account holder'],
     ['whatsapp', 'WhatsApp (country code, no +)'],
+    ['gmail', 'Gmail / Contact email'],
     ['commission_rate', 'Referral commission %', 'number'],
     ['min_withdraw', 'Minimum withdrawal', 'number'],
   ]],

@@ -4,14 +4,12 @@ import { Shell } from '../components/Layout'
 import { Aside, ReviewMark } from '../components/visuals'
 import { DarkButton } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { waLink } from '../utils'
 
 export default function Review() {
   const navigate = useNavigate()
   const { user, company, refreshUser, pendingNotice, setPendingNotice } = useAuth()
   const [busy, setBusy] = useState(false)
   const rejected = user?.account_status === 'rejected'
-  const chat = waLink(company)
 
   useEffect(() => {
     if (!pendingNotice || rejected) return
@@ -74,7 +72,6 @@ export default function Review() {
           {rejected && (
             <div className="stack-gap" style={{ marginTop: 12 }}>
               <Link className="dark-btn" to="/payment">Submit again</Link>
-              {chat && <a className="dark-btn" href={chat} target="_blank" rel="noreferrer">WhatsApp the house</a>}
             </div>
           )}
         </div>

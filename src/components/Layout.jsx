@@ -4,16 +4,14 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Home, Package, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { mediaUrl } from '../api'
-import { waLink } from '../utils'
 import GiftCelebration from './GiftCelebration'
-import { Botanicals, Logo, WhatsAppGlyph } from './visuals'
+import { Botanicals, Logo } from './visuals'
 
 export function Header({ home: homeScreen = false }) {
-  const { user, company, refreshUser, setPendingNotice } = useAuth()
+  const { user, refreshUser, setPendingNotice } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [busy, setBusy] = useState(false)
-  const chat = waLink(company)
   const home = user?.account_status === 'approved' ? '/dashboard' : '/shop'
 
   async function openDashboard() {
@@ -43,7 +41,7 @@ export function Header({ home: homeScreen = false }) {
 
   return (
     <header className="site-header">
-      <Link to={home} aria-label={company?.house_name || 'Home'}>
+      <Link to={home} aria-label="Home">
         <Logo />
       </Link>
       <div className="header-actions">
@@ -63,11 +61,6 @@ export function Header({ home: homeScreen = false }) {
               <Link to="/settings" className="header-gear" aria-label="Settings">
                 <Settings size={20} strokeWidth={1.7} />
               </Link>
-            )}
-            {chat && (
-              <a className="wa" href={chat} target="_blank" rel="noreferrer" aria-label="WhatsApp the house">
-                <WhatsAppGlyph />
-              </a>
             )}
           </>
         )}

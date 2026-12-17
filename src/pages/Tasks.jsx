@@ -102,19 +102,29 @@ export default function Tasks() {
           <YouTubeMark />
         </button>
         {rest.length > 0 && (
-          <div className="brand-row">
+          <div className="brand-cards">
             {rest.map((task, index) => (
-              <button
+              <div
                 key={task.id}
-                className={['brand-btn', `brand-${task.code || 'plain'}`, task.completed ? 'is-done' : ''].filter(Boolean).join(' ')}
-                type="button"
+                className={['brand-card', `brand-${task.code || 'plain'}`, task.completed ? 'is-done' : ''].filter(Boolean).join(' ')}
                 style={{ animationDelay: `${0.4 + index * 0.15}s` }}
-                disabled={!pack?.open || task.completed || busy === task.id}
-                onClick={() => complete(task.id)}
               >
-                <span>{task.completed ? <Check size={22} /> : <BrandMark code={task.code} />}</span>
-                {BRANDS[task.code] || task.title}
-              </button>
+                <span className="brand-card-icon">
+                  {task.completed ? <Check size={26} /> : <BrandMark code={task.code} />}
+                </span>
+                <div className="brand-card-body">
+                  <strong>{BRANDS[task.code] || task.title}</strong>
+                  {task.detail && <p>{task.detail}</p>}
+                </div>
+                <button
+                  className="brand-card-btn"
+                  type="button"
+                  disabled={!pack?.open || task.completed || busy === task.id}
+                  onClick={() => complete(task.id)}
+                >
+                  {task.completed ? 'Done' : busy === task.id ? '…' : 'Mark'}
+                </button>
+              </div>
             ))}
           </div>
         )}
