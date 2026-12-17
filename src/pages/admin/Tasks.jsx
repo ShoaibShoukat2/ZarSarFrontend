@@ -11,12 +11,13 @@ export default function Tasks() {
       createLabel="Add task"
       empty="No daily tasks yet."
       afterSave={refresh}
-      defaults={{ code: '', title: '', detail: '', reward: '0', sort_order: 0, is_active: true }}
+      defaults={{ code: '', title: '', detail: '', link: '', reward: '0', sort_order: 0, is_active: true }}
       fromRow={(row) => ({ ...row, reward: String(row.reward), sort_order: String(row.sort_order ?? 0) })}
       toPayload={(form) => ({
         code: form.code,
         title: form.title,
         detail: form.detail,
+        link: form.link || '',
         reward: form.reward,
         sort_order: Number(form.sort_order || 0),
         is_active: Boolean(form.is_active),
@@ -25,6 +26,7 @@ export default function Tasks() {
         { key: 'title', label: 'Title', required: true },
         { key: 'code', label: 'Code' },
         { key: 'detail', label: 'Detail', type: 'textarea', required: true },
+        { key: 'link', label: 'Task Link (YouTube / Facebook etc.)', type: 'url' },
         { key: 'reward', label: 'Reward (PKR)', type: 'number', required: true },
         { key: 'sort_order', label: 'Sort order', type: 'number' },
         { key: 'is_active', label: 'Active', type: 'checkbox' },

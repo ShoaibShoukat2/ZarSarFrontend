@@ -101,6 +101,11 @@ export default function Tasks() {
         >
           <YouTubeMark />
         </button>
+        {youtube?.link && !youtube?.completed && (
+          <a className="yt-link" href={youtube.link} target="_blank" rel="noreferrer">
+            Watch on YouTube ↗
+          </a>
+        )}
         {rest.length > 0 && (
           <div className="brand-cards">
             {rest.map((task, index) => (
@@ -115,6 +120,16 @@ export default function Tasks() {
                 <div className="brand-card-body">
                   <strong>{BRANDS[task.code] || task.title}</strong>
                   {task.detail && <p>{task.detail}</p>}
+                  {task.link && !task.completed && (
+                    <a
+                      className="brand-card-link"
+                      href={task.link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open link ↗
+                    </a>
+                  )}
                 </div>
                 <button
                   className="brand-card-btn"
