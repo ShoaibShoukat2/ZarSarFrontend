@@ -18,7 +18,7 @@ export default function Sales() {
       {data && (
         <>
           <article className="stat-card" style={{ marginBottom: 16 }}>
-            <span>Total Earned from Sales</span>
+            <span>Total Commission from Sales</span>
             <strong>{pkr(data.total_earned)}</strong>
             <em>{data.count} recent record{data.count === 1 ? '' : 's'}</em>
           </article>
