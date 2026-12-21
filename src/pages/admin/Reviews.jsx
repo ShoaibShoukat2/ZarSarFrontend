@@ -1,17 +1,28 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import api from '../../api'
+import { mediaUrl } from '../../api'
 import { errorText, formatDate } from '../../utils'
 import { Field, Modal } from '../../components/ui'
 import { HouseTable, RowActions, StatusPill, Toolbar, memberLabel, useList } from './shared'
 
 export default function AdminReviews() {
-  const { lookups, refresh } = useOutletContext()
+  const { refresh } = useOutletContext()
   const list = useList('/admin/reviews/')
   const [note, setNote] = useState('')
   const [reject, setReject] = useState(null)
   const [rejectNote, setRejectNote] = useState('')
   const [form, setForm] = useState(null)
+  const [photoFile, setPhotoFile] = useState(null)
+  const [photoPreview, setPhotoPreview] = useState('')
+  const fileRef = useRef()
+
+  function pickPhoto(e) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setPhotoFile(file)
+    setPhotoPreview(URL.createObjectURL(file))
+  }
 
   async function act(row, kind) {
     list.setBusy(true)
@@ -36,13 +47,19 @@ export default function AdminReviews() {
     list.setBusy(true)
     list.setError('')
     try {
-      await api.post('/admin/reviews/', {
-        user: Number(form.user),
-        rating: Number(form.rating),
-        body: form.body.trim(),
+      const body = new FormData()
+      body.append('reviewer_name', form.reviewer_name.trim())
+      body.append('rating', Number(form.rating))
+      body.append('body', form.body.trim())
+      body.append('status', 'approved')
+      if (photoFile) body.append('reviewer_photo', photoFile)
+      await api.post('/admin/reviews/', body, {
+        headers: { 'Content-Type': 'multipart/form-data' },
       })
       setForm(null)
-      setNote('Review added. Approve it to publish. Any older public review from this member comes down.')
+      setPhotoFile(null)
+      setPhotoPreview('')
+      setNote('Review added and published.')
       await list.load()
       refresh?.()
     } catch (err) {
@@ -72,19 +89,28 @@ export default function AdminReviews() {
       <Toolbar
         q={list.q} setQ={list.setQ}
         status={list.status} setStatus={list.setStatus}
-        statuses={lookups.review_statuses}
-        placeholder="Search member or review"
-        onCreate={() => { list.setError(''); setForm({ user: '', rating: '5', body: '' }) }}
+        statuses={[]}
+        placeholder="Search name or review"
+        onCreate={() => { list.setError(''); setPhotoFile(null); setPhotoPreview(''); setForm({ reviewer_name: '', rating: '5', body: '' }) }}
         createLabel="Add review"
       />
       <HouseTable
         empty="No reviews yet."
         rows={list.rows}
         columns={[
-          { label: 'Member', render: (row) => (
-            <div>
-              <strong>{memberLabel(row)}</strong>
-              <div className="muted">{row.user_email}</div>
+          { label: 'Reviewer', render: (row) => (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              {(row.reviewer_photo || (row.user_email && row.user_name)) && (
+                <span style={{ width: 32, height: 32, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, background: '#2a2218', display: 'grid', placeItems: 'center', fontSize: 13 }}>
+                  {row.reviewer_photo
+                    ? <img src={mediaUrl(row.reviewer_photo)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    : (row.user_name?.[0] || '?')}
+                </span>
+              )}
+              <div>
+                <strong>{row.reviewer_name || row.user_name || '—'}</strong>
+                {row.user_email && <div className="muted">{row.user_email}</div>}
+              </div>
             </div>
           ) },
           { label: 'Rating', render: (row) => `${row.rating} / 5` },
@@ -103,24 +129,40 @@ export default function AdminReviews() {
           ) },
         ]}
       />
+
       {form && (
         <Modal onClose={() => setForm(null)}>
           <h2 className="page-title" style={{ fontSize: 28 }}>Add a review</h2>
           {list.error && <p className="form-error">{list.error}</p>}
           <form onSubmit={create}>
-            <span className="house-label">Member</span>
-            <Field as="select" value={form.user} onChange={(event) => setForm({ ...form, user: event.target.value })} required>
-              <option value="">Select a member</option>
-              {(lookups.members || []).map((member) => (
-                <option key={member.id} value={member.id}>{member.full_name || member.email}</option>
-              ))}
-            </Field>
+            {/* Photo picker */}
+            <span className="house-label">Reviewer photo (optional)</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+              <div
+                style={{ width: 56, height: 56, borderRadius: '50%', overflow: 'hidden', background: '#2a2218', border: '1px solid rgba(176,137,72,.4)', display: 'grid', placeItems: 'center', flexShrink: 0, cursor: 'pointer' }}
+                onClick={() => fileRef.current?.click()}
+              >
+                {photoPreview
+                  ? <img src={photoPreview} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  : <span style={{ fontSize: 22, color: '#8d7344' }}>+</span>}
+              </div>
+              <button type="button" className="ghost" onClick={() => fileRef.current?.click()}>
+                {photoFile ? 'Change photo' : 'Upload photo'}
+              </button>
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={pickPhoto} />
+            </div>
+
+            <span className="house-label">Reviewer name</span>
+            <Field placeholder="e.g. Sara K." value={form.reviewer_name} onChange={(e) => setForm({ ...form, reviewer_name: e.target.value })} required />
+
             <span className="house-label">Rating</span>
-            <Field as="select" value={form.rating} onChange={(event) => setForm({ ...form, rating: event.target.value })} required>
+            <Field as="select" value={form.rating} onChange={(e) => setForm({ ...form, rating: e.target.value })} required>
               {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} / 5</option>)}
             </Field>
+
             <span className="house-label">Review</span>
-            <Field as="textarea" rows={4} placeholder="What they said about the bottle" value={form.body} onChange={(event) => setForm({ ...form, body: event.target.value })} required />
+            <Field as="textarea" rows={4} placeholder="What they said about the bottle" value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} required />
+
             <div className="house-form-actions">
               <button type="button" className="ghost" onClick={() => setForm(null)}>Cancel</button>
               <button type="submit" className="dark-btn" disabled={list.busy}>{list.busy ? 'Saving…' : 'Add review'}</button>
@@ -128,6 +170,7 @@ export default function AdminReviews() {
           </form>
         </Modal>
       )}
+
       {reject && (
         <Modal onClose={() => setReject(null)}>
           <h2 className="page-title" style={{ fontSize: 28 }}>Send this review back?</h2>
