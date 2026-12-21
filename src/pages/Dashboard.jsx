@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, CalendarCheck, Crown, Info, MessageSquare, Shield,
-  ShoppingBag, ShoppingCart, TrendingUp, Users, Wallet,
+  ShoppingCart, TrendingUp, Users, Wallet,
 } from 'lucide-react'
 import { Shell } from '../components/Layout'
 import { Bottle } from '../components/visuals'
@@ -100,7 +100,7 @@ export default function Dashboard() {
             <Tile icon={TrendingUp} title="Sales History" action="View" to="/sales" />
           </motion.div>
           <motion.div variants={rise}>
-            <Tile icon={Crown} title="Rank" action="View" to="/rank" note={user.rank?.label} />
+            <Tile icon={Crown} title="Rank" action="View" to="/rank" />
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={ShoppingCart} title="Re-Order" action="Order" to="/reorder" />
@@ -118,9 +118,6 @@ export default function Dashboard() {
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={MessageSquare} title="Reviews" action="View" to="/reviews" />
-          </motion.div>
-          <motion.div variants={rise}>
-            <Tile icon={ShoppingBag} title="Shopping Link" action="Visit" to="/shop" />
           </motion.div>
           <motion.div variants={rise}>
             <Tile icon={Info} title="About Us" action="Read" to="/about" />
