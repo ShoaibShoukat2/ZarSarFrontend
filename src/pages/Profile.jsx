@@ -4,7 +4,7 @@ import api, { mediaUrl } from '../api'
 import { Shell } from '../components/Layout'
 import { DarkButton, Field } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { errorText, formatDate, initials } from '../utils'
+import { errorText, initials } from '../utils'
 
 export default function Profile() {
   const { user, setUser } = useAuth()
@@ -14,7 +14,6 @@ export default function Profile() {
     address: user.address || '',
     city: user.city || '',
   })
-  const [notes, setNotes] = useState([])
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -23,7 +22,6 @@ export default function Profile() {
     let live = true
     api.get('/notifications/').then(async (response) => {
       if (!live) return
-      setNotes(response.data)
       if (response.data.some((note) => !note.is_read)) {
         const me = await api.post('/notifications/read/')
         if (live) setUser(me.data)
@@ -110,15 +108,6 @@ export default function Profile() {
           <Field placeholder="City Name" aria-label="City" value={form.city} onChange={set('city')} required />
           <DarkButton type="submit" loading={busy}>Save profile</DarkButton>
         </form>
-        <h2 className="page-title" style={{ fontSize: 30, marginTop: 28 }}>Notes from the house</h2>
-        {notes.length === 0 && <p className="center">No notes yet.</p>}
-        {notes.map((note) => (
-          <article className="note" key={note.id} style={{ display: 'block' }}>
-            <strong>{note.title}</strong>
-            <p>{note.body}</p>
-            <small style={{ color: '#8a7352' }}>{formatDate(note.created_at)}</small>
-          </article>
-        ))}
       </div>
     </Shell>
   )
