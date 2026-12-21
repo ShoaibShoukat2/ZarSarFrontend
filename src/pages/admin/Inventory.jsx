@@ -2,20 +2,23 @@ import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import api from '../../api'
 import { errorText, pkr } from '../../utils'
-import { HouseTable, Toolbar, useList } from './shared'
+import { useList } from './shared'
 
 export default function Inventory() {
   const { refresh } = useOutletContext()
   const list = useList('/admin/inventory/')
   const [note, setNote] = useState('')
-  const [add, setAdd] = useState({})
+  const [inputs, setInputs] = useState({})
 
-  async function save(row, payload) {
+  async function setStock(row) {
+    const val = inputs[row.id]
+    if (val === '' || val === undefined) return
     list.setBusy(true)
     list.setError('')
     try {
-      await api.patch(`/admin/inventory/${row.id}/`, payload)
-      setNote(`${row.name} stock updated.`)
+      await api.patch(`/admin/inventory/${row.id}/`, { stock_qty: Number(val) })
+      setNote(`${row.name} stock updated to ${val} bottles.`)
+      setInputs((c) => ({ ...c, [row.id]: '' }))
       await list.load()
       refresh?.()
     } catch (err) {
@@ -28,48 +31,69 @@ export default function Inventory() {
   return (
     <section>
       <h1 className="page-title">Inventory</h1>
-      <p className="lede" style={{ textAlign: 'left', maxWidth: 520, marginLeft: 0 }}>
-        Add the bottles you have. Approving a member removes one from the bottle they chose. Only what is left is shown here.
+      <p className="lede" style={{ textAlign: 'left', maxWidth: 560, marginLeft: 0 }}>
+        Sirf initial stock darj karein — baqi sab automatic hai. Jab bhi koi order approve hoga, us bottle ka stock khud kam ho jayega.
       </p>
+
       {list.error && <p className="form-error">{list.error}</p>}
       {note && <p className="form-ok">{note}</p>}
-      <Toolbar q={list.q} setQ={list.setQ} placeholder="Search bottles" />
-      <HouseTable
-        empty="No bottles in stock records."
-        rows={list.rows}
-        columns={[
-          { label: 'Bottle', render: (row) => (
-            <div>
-              <strong>{row.name}</strong>
-              <div className="muted">{row.volume_ml} ml · {pkr(row.price, 0)}</div>
+
+      <div className="inv-cards">
+        {(list.rows || []).map((row) => {
+          const band = row.band
+          return (
+            <div key={row.id} className={`inv-card inv-${band}`}>
+              <div className="inv-header">
+                <div>
+                  <strong className="inv-name">{row.name}</strong>
+                  <span className="inv-meta">{row.volume_ml} ml · {pkr(row.price, 0)}</span>
+                </div>
+                <span className={`inv-status-badge inv-badge-${band}`}>
+                  {band === 'ok' ? 'In Stock' : band === 'low' ? 'Low Stock' : 'Out of Stock'}
+                </span>
+              </div>
+
+              <div className="inv-stats">
+                <div className="inv-stat">
+                  <span>Remaining</span>
+                  <strong>{row.stock_qty}</strong>
+                </div>
+                <div className="inv-stat">
+                  <span>Sold (auto)</span>
+                  <strong>{row.sold_count}</strong>
+                </div>
+                <div className="inv-stat">
+                  <span>Alert at</span>
+                  <strong>{row.low_stock}</strong>
+                </div>
+              </div>
+
+              <div className="inv-set-row">
+                <input
+                  className="house-qty inv-set-input"
+                  type="number"
+                  min="0"
+                  placeholder="Total bottles in hand"
+                  value={inputs[row.id] ?? ''}
+                  onChange={(e) => setInputs((c) => ({ ...c, [row.id]: e.target.value }))}
+                  onKeyDown={(e) => e.key === 'Enter' && setStock(row)}
+                />
+                <button
+                  type="button"
+                  className="ghost tiny"
+                  disabled={list.busy || inputs[row.id] === '' || inputs[row.id] === undefined}
+                  onClick={() => setStock(row)}
+                >
+                  Set Stock
+                </button>
+              </div>
+              <p className="inv-hint">
+                Yahan woh number darj karein jo aap ke paas abhi physically maujood hain. System khud baqi calculate karega.
+              </p>
             </div>
-          ) },
-          { label: 'Remaining', render: (row) => <strong>{row.stock_qty}</strong> },
-          { label: '', narrow: true, render: (row) => (
-            <div className="house-row-actions">
-              <input
-                className="house-qty"
-                type="number"
-                min="1"
-                placeholder="Bottles"
-                value={add[row.id] ?? ''}
-                onChange={(event) => setAdd((current) => ({ ...current, [row.id]: event.target.value }))}
-              />
-              <button
-                type="button"
-                className="ghost tiny"
-                disabled={list.busy || !add[row.id]}
-                onClick={() => {
-                  save(row, { add_stock: Number(add[row.id]) })
-                  setAdd((current) => ({ ...current, [row.id]: '' }))
-                }}
-              >
-                Add
-              </button>
-            </div>
-          ) },
-        ]}
-      />
+          )
+        })}
+      </div>
     </section>
   )
 }
