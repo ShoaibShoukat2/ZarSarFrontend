@@ -295,7 +295,7 @@ export default function WalletPage() {
           </div>
 
           {/* Withdrawal History */}
-          <section className="history" style={{ marginTop: 20 }}>
+          <section className="history history-withdrawals" style={{ marginTop: 20 }}>
             <h2>Withdrawal History</h2>
             <div className="history-scroll">
               {wallet.withdrawals.length === 0 && <p className="center">No withdrawals yet.</p>}
