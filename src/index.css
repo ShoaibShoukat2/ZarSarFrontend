@@ -804,6 +804,80 @@ a.dark-btn, a.setting-row { text-decoration: none; }
 }
 .foot-links a { color: inherit; }
 
+/* Payment page new design */
+.pay-tier-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #f5ede0, #ede0cc);
+  border: 1px solid rgba(176,137,72,.5);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a2e22;
+}
+.pay-tier-chip strong {
+  background: linear-gradient(90deg,#c6922a,#e8b84b);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.pay-bank-card {
+  background: linear-gradient(160deg,#1a1408,#0d0b07);
+  border: 1px solid rgba(212,169,74,.4);
+  border-radius: 18px;
+  padding: 4px 0;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.pay-bank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.pay-bank-divider {
+  height: 1px;
+  background: rgba(212,169,74,.18);
+  margin: 0 16px;
+}
+.pay-bank-icon { color: #d4a94a; flex-shrink: 0; display: flex; }
+.pay-bank-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d4a94a;
+  letter-spacing: .02em;
+}
+.pay-bank-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5ede0;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pay-bank-num { letter-spacing: .04em; }
+.pay-copy-btn {
+  background: rgba(212,169,74,.15);
+  border: 1px solid rgba(212,169,74,.35);
+  border-radius: 7px;
+  color: #d4a94a;
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .15s;
+}
+.pay-copy-btn:hover { background: rgba(212,169,74,.28); }
 .summary-chip {
   color: #8d7344;
   display: flex;
