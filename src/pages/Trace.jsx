@@ -6,6 +6,36 @@ import { DarkButton } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { errorText, formatDate, parcelNote, pkr } from '../utils'
 
+function TrackButton({ parcel }) {
+  const [copied, setCopied] = useState(false)
+  const isPost = parcel.courier === 'post'
+
+  function open() {
+    if (isPost && parcel.tracking_id) {
+      // Copy tracking ID then open Pakistan Post
+      try { navigator.clipboard.writeText(parcel.tracking_id) } catch {}
+      setCopied(true)
+      setTimeout(() => setCopied(false), 3000)
+    }
+    window.open(parcel.tracking_url, '_blank', 'noreferrer')
+  }
+
+  if (!parcel.tracking_url) return null
+
+  return (
+    <div>
+      <button type="button" className="text-btn" onClick={open}>
+        {isPost ? '📋 Copy ID & Open Pakistan Post' : 'Track Parcel →'}
+      </button>
+      {copied && (
+        <p style={{ fontSize: 12, color: '#4ab464', marginTop: 4 }}>
+          ✓ Tracking ID copied — paste it on Pakistan Post website
+        </p>
+      )}
+    </div>
+  )
+}
+
 export default function Trace() {
   const { user } = useAuth()
   const [orders, setOrders] = useState(null)
@@ -83,7 +113,7 @@ export default function Trace() {
                     <button type="button" className="text-btn" onClick={refreshParcel} disabled={refreshing}>
                       {refreshing ? 'Checking courier…' : 'Refresh status'}
                     </button>
-                    {parcel.tracking_url && <a className="text-btn" href={parcel.tracking_url} target="_blank" rel="noreferrer">Open courier page</a>}
+                    <TrackButton parcel={parcel} />
                   </div>
                 )}
                 {parcel.history?.length > 0 && (
