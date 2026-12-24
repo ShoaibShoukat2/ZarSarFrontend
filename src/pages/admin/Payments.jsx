@@ -104,9 +104,16 @@ export default function Payments() {
             <div>
               <dt>Upliner team</dt>
               <dd>
-                {detail.upliner_team?.length ? detail.upliner_team.map((member) => (
-                  <span key={member.email}>{member.name} · {member.email}</span>
-                )) : 'No team yet'}
+                {detail.upliner_team?.length
+                  ? <>
+                      <span style={{ fontWeight: 700, color: '#8d7344', display: 'block', marginBottom: 4 }}>
+                        {detail.upliner_team.length} member{detail.upliner_team.length === 1 ? '' : 's'}
+                      </span>
+                      {detail.upliner_team.map((member) => (
+                        <span key={member.email}>{member.name} · {member.email}</span>
+                      ))}
+                    </>
+                  : 'No team yet'}
               </dd>
             </div>
           </dl>
