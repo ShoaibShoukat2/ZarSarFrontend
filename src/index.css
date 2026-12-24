@@ -393,6 +393,20 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   border-color: rgba(220,60,60,.35);
   color: #e05555;
 }
+.review-new-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(74,180,100,.5);
+  background: transparent;
+  color: #4ab464;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.review-new-btn:hover { background: rgba(74,180,100,.1); }
 .live-reviews {
   margin: 8px 0 18px;
   border-radius: 22px;
