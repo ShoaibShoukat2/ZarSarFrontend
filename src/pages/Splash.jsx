@@ -23,13 +23,27 @@ export default function Splash() {
     if (loading) return undefined
     const delay = user ? 900 : 2400
     const timer = setTimeout(() => {
-      navigate(user ? homeFor(user) : '/shop', { replace: true })
+      if (user) {
+        navigate(homeFor(user), { replace: true })
+      } else {
+        // Referral code saved? → shop (signup flow)
+        // Direct visitor → login
+        const hasRef = !!localStorage.getItem('zarsar_ref')
+        navigate(hasRef ? '/shop' : '/login', { replace: true })
+      }
     }, delay)
     return () => clearTimeout(timer)
   }, [loading, user, navigate])
 
   function enter() {
-    if (!loading) navigate(user ? homeFor(user) : '/shop', { replace: true })
+    if (!loading) {
+      if (user) {
+        navigate(homeFor(user), { replace: true })
+      } else {
+        const hasRef = !!localStorage.getItem('zarsar_ref')
+        navigate(hasRef ? '/shop' : '/login', { replace: true })
+      }
+    }
   }
 
   return (

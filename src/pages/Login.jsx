@@ -57,8 +57,8 @@ export default function Login() {
             trailing={<button type="button" className="icon-btn" onClick={() => setShow((value) => !value)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button>}
           />
           <DarkButton type="submit" loading={busy}>Enter</DarkButton>
-          <p className="foot-links">
-            <Link to="/shop">Choose a bottle</Link>
+          <p className="foot-links" style={{ textAlign: 'center', marginTop: 12, fontSize: 13, color: '#8d7344' }}>
+            New member? Join via a referral link from an existing member.
           </p>
         </form>
       </div>

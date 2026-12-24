@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import api from '../api'
 import LiveReviews from '../components/LiveReviews'
@@ -16,6 +16,10 @@ export default function Shop() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  // No referral code and not already a member → go to login
+  const hasRef = !!localStorage.getItem('zarsar_ref')
+  if (!user && !hasRef) return <Navigate to="/login" replace />
 
   useEffect(() => {
     let live = true

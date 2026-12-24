@@ -30,6 +30,7 @@ export default function Signup() {
   if (loading) return <Loader />
   if (user) return <Navigate to={homeFor(user)} replace />
   if (!tier) return <Navigate to="/shop" replace />
+  if (!ref) return <Navigate to="/login" replace />
 
   function set(key) {
     return (event) => setForm((current) => ({ ...current, [key]: event.target.value }))
