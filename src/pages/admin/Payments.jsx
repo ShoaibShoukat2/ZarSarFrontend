@@ -97,6 +97,8 @@ export default function Payments() {
             <div><dt>Email</dt><dd>{detail.member_email || '—'}</dd></div>
             <div><dt>Username</dt><dd>{detail.member_username || '—'}</dd></div>
             <div><dt>Password</dt><dd>Encrypted. It cannot be opened.</dd></div>
+            <div><dt>City</dt><dd>{detail.member_city || '—'}</dd></div>
+            <div><dt>Address</dt><dd>{detail.member_address || '—'}</dd></div>
             <div><dt>Upliner</dt><dd>{detail.upliner_name || 'No upliner'}</dd></div>
             <div><dt>Upliner email</dt><dd>{detail.upliner_email || '—'}</dd></div>
             <div>
